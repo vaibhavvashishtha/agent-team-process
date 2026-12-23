@@ -1,0 +1,10 @@
+{
+  "about": "Made-up people for the practice run. Copy this file to team.json and put in your own team.",
+  "roles": {"sponsor": "Sam", "lead": "Lena", "integrator": "Ivan", "agentsOwner": "Olga", "deputy": "Dev"},
+  "people": ["Sam", "Lena", "Ivan", "Olga", "Dev", "Asha", "Bo"],
+  "modules": {
+    "screens": {"owner": "Asha", "folders": ["src/screens/"], "tests": ["test/screens/"]},
+    "reminders": {"owner": "Bo", "folders": ["src/reminders/"], "tests": ["test/reminders/"]}
+  },
+  "limits": {"run": 5, "build": 10, "day": 25, "trial": 200, "minutes": 30, "changedLines": 400, "openPerReviewer": 2, "reviewers": 2}
+}

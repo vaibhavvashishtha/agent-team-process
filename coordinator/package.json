@@ -1,0 +1,22 @@
+{
+  "name": "coordinator",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Plain code that runs the agent team: order, people's decisions, checks, limits, stop switch, diary.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.ts",
+    "demo": "node src/demo.ts",
+    "answers": "node src/practice-answers.ts",
+    "morning": "node src/practice-morning.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "typescript": "5.8.3"
+  }
+}

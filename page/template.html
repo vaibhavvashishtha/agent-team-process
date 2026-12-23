@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team process and agents</title>
+<meta name="claude:search" content="A working guide for a small software team and a plan for an agent team that automates it. A route map lets you walk one idea from brief to live release and see which agent works at each stop and where a person decides. Below it are the agent plan and the full team process. Survey map colours: pale sea, paper land, magenta route.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#0d1c24);--land:light-dark(#fbfbf2,#152a35);--ink:light-dark(#13242e,#e9f1ee);--soft:light-dark(#46606d,#a5bcc6);--line:light-dark(#c9cfc0,#2c4552);--brown:light-dark(#a8551b,#d9935f);--route:light-dark(#d6127e,#ff5fb0);--on:light-dark(#fff,#2a0418)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--land);color:var(--ink);font:17px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:22px}
+a{color:inherit;text-decoration-color:var(--route);text-underline-offset:3px}
+code{overflow-wrap:anywhere;font-size:.92em}
+.band{padding:clamp(28px,4vw,56px) max(16px,calc((100vw - 1240px)/2))}
+.sea{background:var(--sea)}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:16px 48px;align-items:end}
+.top p{margin:0;max-width:60ch}.top b{color:var(--route)}
+#map{display:block;width:100%;margin-top:20px;background:var(--land);border-radius:4px}
+#map text{fill:var(--ink);font:600 15px Overpass,system-ui,sans-serif;text-anchor:middle}
+#map .who{fill:var(--soft);font-weight:400;font-size:14px}
+#map .con{fill:none;stroke:var(--brown);opacity:.28}
+#map .way{fill:none;stroke:var(--line);stroke-width:7;stroke-linecap:round}
+#map .done{fill:none;stroke:var(--route);stroke-width:7;stroke-linecap:round}
+#map .stop{fill:var(--land);stroke:var(--ink);stroke-width:3;cursor:pointer}
+#map .gate{fill:var(--ink)}#map .now{fill:var(--route);stroke:var(--route)}
+.leg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center;margin-top:16px;min-height:148px}
+.leg h2{font-size:26px}.leg p{margin:6px 0 0;max-width:70ch}.leg small{font-size:15px;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 16px Overpass,system-ui,sans-serif;min-height:46px;padding:4px 20px 0;border:2px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer}
+button.go{background:var(--route);border-color:var(--route);color:var(--on)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.jump{display:flex;gap:28px;flex-wrap:wrap;margin-top:20px;font-weight:600}
+.intro{max-width:80ch}.intro p{margin:12px 0 0}
+nav{display:flex;gap:4px 22px;overflow-x:auto;padding:14px 0;margin-top:12px;border-bottom:2px solid var(--ink);font-size:15px;white-space:nowrap}
+nav a{flex:none;padding:8px 0}
+@media(min-width:900px){nav{position:sticky;top:0;background:var(--land);z-index:2}.sea nav{background:var(--sea)}}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:8px 40px;padding:32px 0;border-bottom:1px solid var(--line)}
+section>div>:first-child{margin-top:0}section>div>:last-child{margin-bottom:0}
+.sea section{border-color:color-mix(in srgb,var(--ink) 25%,transparent)}
+section p,section li{max-width:76ch}li{margin:7px 0}ul,ol{padding-left:22px}li::marker{color:var(--brown);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:12px 0}
+th{text-align:left;font-size:14px;color:var(--soft);font-weight:600;padding:0 14px 6px 0;vertical-align:bottom}
+td{border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent);padding:9px 14px 7px 0;vertical-align:top}
+.tag{display:inline-block;font-size:13px;font-weight:600;line-height:1;padding:5px 7px 3px;border-radius:3px;white-space:nowrap;border:1.5px solid var(--brown);color:var(--brown)}
+.tag.decided{background:var(--ink);border-color:var(--ink);color:var(--land)}.tag.inuse{border-color:var(--ink);color:var(--ink)}
+@media(max-width:820px){.top,section,.leg{grid-template-columns:minmax(0,1fr)}section{padding:24px 0}.leg{align-content:start;min-height:250px}}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:14px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band sea">
+  <div class="top"><h1>Agents do the steps. People make four decisions.</h1>
+  <p>This is how we take an idea to a live release, and a plan for eight agents to do most of the work. The way of working comes from a real project. <b>The coordinator that runs them works with stand-in agents. The real agents are not built yet.</b></p></div>
+  <svg id="map" role="img" aria-label="Route from idea to live release: ten steps done by agents and four decisions made by people"></svg>
+  <div class="leg"><div aria-live="polite"><h2 id="name"></h2><p id="what"></p><p><small id="note"></small></p></div>
+  <div class="btns"><button type="button" id="back"></button><button type="button" id="next" class="go"></button></div></div>
+  <div class="jump"><a href="how-it-works.html">See how the coordinator works</a><a href="records.html">Follow an answer into the log</a><a href="#agents">Read the agent plan</a><a href="#agents-decisions-needed">See the seven open decisions</a><a href="#process">Read the team process</a></div>
+</header>
+<main>
+  <article id="agents" class="band"><!--AGENTS--></article>
+  <article id="process" class="band sea"><!--PROCESS--></article>
+</main>
+<script>
+{
+// kind "gate" is a person's decision; "to" is where the work goes when they send it back.
+const STOPS=[
+ {n:'Brief',w:'Planner',t:'The Planner turns the idea into one page: who it is for, why, and what is left out.',o:'Starts when an issue is marked as an idea.'},
+ {n:'Journeys',w:'Planner',t:'The Planner writes what the user does and feels, and what happens when something fails.',o:'Unclear points become questions, each for one person.'},
+ {n:'Build it?',w:'Sponsor',gate:1,to:0,t:'The sponsor reads the brief and the journeys, and says yes, no, or what to change.',o:'No answer never counts as yes. The coordinator sends a reminder after a day.'},
+ {n:'Interface',w:'Planner',t:'The Planner drafts what each module takes and gives.',o:'It uses the module list to find the owners on both sides.'},
+ {n:'Specification',w:'Planner',t:'The Planner writes how it will be built, with good and bad examples.',o:'Where sources disagree, it asks one person instead of guessing.'},
+ {n:'Tasks',w:'Planner',t:'The Planner splits the work into tasks of two days or less, each with an owner, a date and a "done when" line.',o:'The coordinator refuses a task without them.'},
+ {n:'Design right?',w:'Owners, lead',gate:1,to:3,t:'The owners on both sides and the lead approve the interface, the specification and the tasks together.',o:'This is the last stop for people until there is something to review.'},
+ {n:'Tests',w:'Tester',t:'The Tester writes tests from the specification, before there is any code.',o:'It never sees the Builder\'s notes, so the two can\'t share a mistake.'},
+ {n:'Building',w:'Builder',t:'The Builder makes the tests pass inside its own module and opens a draft pull request.',o:'It gets two rounds of fixes. After that a person takes over.'},
+ {n:'Review',w:'Reviewer, Tester',t:'The Reviewer looks for real problems. The Tester does the journey in the product and takes screenshots.',o:'Each finding names a file, a line and a way to make it fail.'},
+ {n:'Merge it?',w:'Colleague, integrator',gate:1,to:8,t:'A colleague reads the change and the findings. The integrator merges it in the evening, in the order the Merger has rehearsed.',o:'No agent ever merges.'},
+ {n:'Release plan',w:'Releaser',t:'The Releaser writes the notes, the deploy steps, the tests to run after, and how to go back.',o:'The way back is tried before it is needed.'},
+ {n:'Go live?',w:'Sponsor or integrator',gate:1,to:11,t:'A person says yes to this exact release and starts it.',o:'No agent ever deploys.'},
+ {n:'Watching',w:'Releaser',t:'The Releaser watches errors and delays. When something rises, it opens an issue, and the route begins again.',o:'Meanwhile the Record keeper has kept the board and the decision log up to date.'}];
+const $=(id)=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+let at=0;
+const el=(tag,a,text)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(text)e.textContent=text;return e};
+// Wraps a label into lines of at most "max" letters.
+const wrap=(t,max)=>t.split(' ').reduce((l,w)=>{const last=l.length-1;if(last>=0&&(l[last]+' '+w).length<=max)l[last]+=' '+w;else l.push(w);return l},[]);
+function points(w){
+  const cols=w<560?3:w<960?5:7,rows=Math.ceil(STOPS.length/cols),gap=w/cols,rh=w<560?122:132;
+  return {h:rows*rh+34,gap,p:STOPS.map((_,i)=>{const r=Math.floor(i/cols),c=i%cols,x=(r%2?cols-1-c:c);return [gap*(x+.5),46+r*rh+(c%2?14:0)]})};
+}
+// Rows run back and forth; the turn between two rows bows out to the side.
+const seg=([a,b],[c,d],gap)=>Math.abs(a-c)<2?`M${a} ${b}C${a+(a>gap*1.5?1:-1)*gap*.55} ${b+20} ${c+(a>gap*1.5?1:-1)*gap*.55} ${d-20} ${c} ${d}`:`M${a} ${b}C${(a+c)/2} ${b} ${(a+c)/2} ${d} ${c} ${d}`;
+function draw(){
+  const svg=$('map'),w=svg.clientWidth;if(!w)return;
+  const {h,gap,p}=points(w);svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';svg.replaceChildren();
+  for(let i=0;i<9;i++)svg.append(el('ellipse',{class:'con',cx:w*.72,cy:h*.42,rx:40+i*w*.07,ry:16+i*h*.085,transform:`rotate(-9 ${w*.72} ${h*.42})`}));
+  for(let i=0;i<p.length-1;i++)svg.append(el('path',{class:i<at?'done':'way',d:seg(p[i],p[i+1],gap)}));
+  STOPS.forEach((s,i)=>{
+    const [x,y]=p[i],cls='stop'+(s.gate?' gate':'')+(i===at?' now':'');
+    const m=s.gate?el('rect',{class:cls,x:x-13,y:y-13,width:26,height:26,transform:`rotate(45 ${x} ${y})`}):el('circle',{class:cls,cx:x,cy:y,r:i===at?15:12});
+    m.addEventListener('click',()=>{at=i;show()});svg.append(m);
+    const max=Math.floor(gap/8.2),name=wrap(s.n,max),who=wrap(s.w,max+1);
+    [...name,...who].forEach((t,j)=>{const g=el('text',{x,y:y+38+j*17,class:j<name.length?'':'who'},t);svg.append(g)});
+  });
+}
+function show(note){
+  const s=STOPS[at];
+  $('name').textContent=s.gate?`${s.w}: ${s.n[0].toLowerCase()+s.n.slice(1)}`:`${s.n}, by the ${s.w.replace(', ',' and the ')}`;
+  $('what').textContent=s.t;$('note').textContent=note??s.o;
+  $('next').textContent=s.gate?'Yes':at===STOPS.length-1?'Start again':'Next step';
+  $('back').textContent=s.gate?'Send it back':'Previous step';$('back').style.visibility=at?'visible':'hidden';
+  draw();
+}
+$('next').addEventListener('click',()=>{at=(at+1)%STOPS.length;show()});
+$('back').addEventListener('click',()=>{const s=STOPS[at];at=s.gate?s.to:Math.max(0,at-1);show(s.gate?'Sent back with a note. The work goes through every step from here again.':undefined)});
+const ro=new ResizeObserver(draw);ro.observe($('map'));
+at=2;show();
+}
+</script>
+</body>
+</html>
