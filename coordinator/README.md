@@ -3,8 +3,8 @@
 A plain program, not an AI, that takes an idea to a watched release. Agents do the steps, people make four decisions, and this
 program decides what may happen next. For now the agents are stand-ins: no AI, no keys, no cost.
 
-**See it move:** open [`page/how-it-works.html`](../page/how-it-works.html) in a browser for a recorded run, or
-[`page/records.html`](../page/records.html) to follow an answer into the decision log.
+**See it move:** [a recorded run](https://vaibhavvashishtha.github.io/agent-team-process/page/how-it-works.html), or
+[an answer on its way to the decision log](https://vaibhavvashishtha.github.io/agent-team-process/page/records.html).
 
 ## Try it
 

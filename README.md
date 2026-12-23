@@ -13,11 +13,14 @@ It is a reference: read it, run it, and copy what is useful to you. All names an
 **What works today:** the whole route, a Record keeper and a Reporter, all with stand-ins: no AI, no keys, no cost.
 **What doesn't yet:** a real AI behind any agent, and the connection to GitHub.
 
+**See it without installing anything:** [the plan and process](https://vaibhavvashishtha.github.io/agent-team-process/page/) · [a recorded run](https://vaibhavvashishtha.github.io/agent-team-process/page/how-it-works.html) ·
+[an answer on its way to the decision log](https://vaibhavvashishtha.github.io/agent-team-process/page/records.html) · [a sample morning page](https://vaibhavvashishtha.github.io/agent-team-process/page/morning.html)
+
 ## Where to begin
 
 | You want to | Go to |
 |---|---|
-| See it work | Open [`page/how-it-works.html`](page/how-it-works.html) in a browser, then [`page/records.html`](page/records.html) |
+| See it work | [A recorded run](https://vaibhavvashishtha.github.io/agent-team-process/page/how-it-works.html), then [an answer on its way to the log](https://vaibhavvashishtha.github.io/agent-team-process/page/records.html) |
 | Run it | [coordinator/](coordinator/README.md): `npm install`, then `npm run demo` |
 | Put in your own agents | [The coordinator's guide](coordinator/README.md#put-in-your-own-agents) |
 | Use the way of working without agents | [TEAM-PROCESS.md](TEAM-PROCESS.md), section 10 |
