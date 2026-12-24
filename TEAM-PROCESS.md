@@ -1,6 +1,6 @@
 # How a small team works together, with AI agents helping
 
-**Version:** 4 · 23 Dec 2026 · **For:** any team of about 2 to 8 people sharing one repository
+**Version:** 5 · 24 Dec 2026 · **For:** any team of about 2 to 8 people sharing one repository
 **Status:** taken from a real project with a small team. Marks: **[decided]** the process owner has said yes · **[in use]** working that way now, not separately decided · **[proposed]** not agreed or not built yet
 **One copy:** this file. Change it here, and add a line to the change log at the end.
 
@@ -55,7 +55,7 @@ If a later stage shows an earlier one is wrong, change the earlier document firs
 ## 4. Branches, pull requests and the evening merge [in use]
 
 - One task, one branch, one pull request into the team branch. The name holds the area, the task code and a short description.
-- Push every evening, even unfinished work, so the nightly check sees it.
+- Push every evening, even unfinished work, so it isn't lost and others can see it. The nightly check will use it too, once it joins branches.
 - A pull request says what changed for the user, how it was checked, what isn't proved, and which interfaces it touches.
 - One other person reviews. A change to an interface needs the owners on **both** sides. Protected files need the lead.
 - **Every evening** the integrator merges what is reviewed and passing, in order of dependency, and runs all the checks. If the team branch breaks, the pull request that broke it is taken out, not patched there.
@@ -91,7 +91,7 @@ Questions for the sponsor go to the lead, who posts the sponsor's words with the
 
 | When | What |
 |---|---|
-| Early morning | **Nightly check** (an agent, read-only): joins everyone's branches in a throwaway copy, runs the checks, reports what clashes **[in use]** and what left the process **[proposed]** |
+| Early morning | **Nightly check** (an agent, read-only): runs all the checks on a fresh copy of the team branch **[in use]**. Joins everyone's unmerged branches in a throwaway copy, and reports what clashes and what left the process **[proposed]** |
 | Before stand-up | **Morning page:** each person's tasks, what waits for what, questions, decisions, what needs attention **[in use]** |
 | Stand-up, 15 min | Go through the page. Every flag gets a person and a time |
 | Afternoon | Pull request cutoff |
@@ -130,7 +130,7 @@ Questions for the sponsor go to the lead, who posts the sponsor's words with the
 - **From the team branch to `main`:** the exact route depends on the project.
 - **A builder agent:** whether it may run, and with which account.
 - **The agent team:** its seven decisions are in [AGENT-TEAM.md](AGENT-TEAM.md), section 13.
-- **The nightly check of the process rules:** designed, not built.
+- **The nightly check of unmerged branches, and of the process rules:** designed, not built.
 - **The full question path:** not yet proved from the first question to the closed issue with a real team.
 
 ## Change log
@@ -141,3 +141,4 @@ Questions for the sponsor go to the lead, who posts the sponsor's words with the
 | 2 | 23 Dec 2026 | Link to the plan for an agent team | Process owner asked for a plan; its contents are not decided |
 | 3 | 23 Dec 2026 | How a rename is done; one module renamed with a standard term | Process owner decided the one rename; the rule for every module is still open |
 | 4 | 23 Dec 2026 | Written for any team: open points no longer describe one project | Process owner asked for an open reference |
+| 5 | 24 Dec 2026 | Correction: earlier versions said the nightly check already joins everyone's branches. It only tests the team branch; joining them is designed, not built | A fact corrected, not a decision |

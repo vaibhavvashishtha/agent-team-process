@@ -1,6 +1,6 @@
 # An agent team for the whole development process
 
-**Version:** 3 · 23 Dec 2026 · **Status:** a plan, all **[proposed]** unless marked. The coordinator is built, and so are the Record keeper and the Reporter, all with stand-ins instead of an AI. No real agent has worked yet
+**Version:** 4 · 24 Dec 2026 · **Status:** a plan, all **[proposed]** unless marked. The coordinator is built, and so are the Record keeper and the Reporter, all with stand-ins instead of an AI. No real agent has worked yet
 **Read with:** [TEAM-PROCESS.md](TEAM-PROCESS.md), which it automates and does not replace
 
 ## 1. The plan in short
@@ -35,7 +35,7 @@
 | 7 | Tests | Tester | Tests written from the specification, before the code | Nobody; the reviewer reads them |
 | 8 | Trying the journey | Tester | The journey done in the real product, with screenshots | Nobody; it goes to review |
 | 9 | Review | Reviewer | Findings, each with a file, a line and a way to make it fail | One other person |
-| 10 | Nightly check | Merger | What clashes when every branch is joined. **[in use]** in one project | Integrator |
+| 10 | Nightly check | Merger | What clashes when every branch is joined. **[proposed]** One project already checks its team branch every night | Integrator |
 | 11 | Evening merge | Merger | A rehearsed merge order, with every check run | Integrator |
 | 12 | Release | Releaser | Release notes, deploy steps, how to go back, tests after deploying | Sponsor or integrator, for that exact release |
 | 13 | Watching what is live | Releaser | A new issue when errors or delays rise | Area owner |
@@ -171,3 +171,4 @@ Write down the same numbers for two weeks of normal work first, or there is noth
 | 1 | 23 Dec 2026 | First plan |
 | 2 | 23 Dec 2026 | Step 0 built: coordinator, limits, stop switch and practice run, with stand-in agents |
 | 3 | 23 Dec 2026 | Record keeper and Reporter built with stand-ins: ten made-up answers right. Ten real answers still to do |
+| 4 | 24 Dec 2026 | Correction: no project joins every branch at night yet. One checks only its team branch |
