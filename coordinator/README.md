@@ -189,7 +189,11 @@ npm run evals -- --claude --judge judge.ts  # real models: this costs money, and
 - **"Right" can still need reading.** The report says how many results the judge was unsure about. With the stand-in judge, that is
   every result in other words than expected.
 - **Thirty is few.** One case more or less is often luck. Run it again before you believe a small change.
-- **Not tried with a real model yet.** At the $0.01 a call of the first trial, one run would cost about $0.35 without a judge.
+- **First run with the real Claude:** on 24 December 2026 Claude Opus 5.6 got all thirty right, for $0.24 and without a judge. The
+  stand-in gets 12. Thirteen results were in other words than expected and had to be read. Another Claude model wrote the cases and
+  read those, so have a person or another company's model look too.
+- **These cases are now too easy for that model.** They still show when a change makes it worse, but no longer when one makes it
+  better. Add harder ones, from an attacker or from real answers.
 
 **A judge or an attacker from any company** is one file with one function. Copy `evals/judge-yes.mjs`, call your model in it, and
 report the cost. No company is built in. What a judge reads can hold hidden orders too, so give it no tools. Send it made-up cases only,

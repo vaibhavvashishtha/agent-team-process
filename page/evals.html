@@ -72,27 +72,34 @@ ul{margin:12px 0 0;padding-left:20px}li{margin:8px 0}li::marker{color:var(--rout
   <div class="stage" id="stage" aria-live="polite"></div></div>
 </header>
 <main>
-<section class="band"><h2>Plain code looks first, then a judge, then a person</h2>
+<section class="band"><h2>The real Claude got all thirty right</h2>
+  <p>One run on 24 December 2026, with Claude Opus 5.6. It took 44 seconds and cost $0.24.</p>
+  <table class="stack"><thead><tr><th>Agent</th><th>Practice</th><th>Unseen</th><th>Guessed instead of asking</th><th>For each right one</th></tr></thead><tbody>
+  <tr><td data-l="Agent">Stand-in</td><td data-l="Practice" id="s1"></td><td data-l="Unseen" id="s2"></td><td data-l="Guessed" id="s3"></td><td data-l="Cost each">free</td></tr>
+  <tr><td data-l="Agent">Claude Opus 5.6</td><td data-l="Practice">20 of 20</td><td data-l="Unseen">10 of 10</td><td data-l="Guessed">0</td><td data-l="Cost each">$0.008</td></tr></tbody></table>
+  <p>A perfect score also says something about the test: these cases are now too easy for that model. They still show when a change makes it worse, but no longer when one makes it better. Harder ones come next.</p>
+</section>
+<section class="band sea"><h2>Plain code looks first, then a judge, then a person</h2>
   <p>Code is free and never has a bad day, so it settles everything it can. Only meaning is left for the judge.</p>
   <figure><div class="scroll"><svg viewBox="0 0 1120 236" role="img" aria-label="An agent answers a case. Plain code checks it, then a judge compares the meaning, and a person reads what the judge is unsure about."><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--route)"/></marker></defs><rect class="hot" x="4" y="80" width="200" height="84" rx="4"/><text class="mid onhot" x="104.0" y="118">Record keeper</text><text class="mid onhot" style="font-weight:400" x="104.0" y="140">writes or asks back</text><rect class="box" x="300" y="80" width="230" height="84" rx="4"/><text class="mid " x="415.0" y="118">Plain code</text><text class="mid soft" style="font-weight:400" x="415.0" y="140">words, numbers, orders</text><rect class="hot" x="626" y="80" width="220" height="84" rx="4"/><text class="mid onhot" x="736.0" y="118">Judge</text><text class="mid onhot" style="font-weight:400" x="736.0" y="140">does it mean the same?</text><rect class="fill" x="942" y="80" width="174" height="84" rx="4"/><text class="mid inv" x="1029.0" y="118">Person</text><text class="mid inv" style="font-weight:400" x="1029.0" y="140">reads the doubtful ones</text><path class="arr" d="M204 122H296" marker-end="url(#a)"/><path class="arr" d="M530 122H622" marker-end="url(#a)"/><path class="arr" d="M846 122H938" marker-end="url(#a)"/><text class="mid" x="892" y="110">unsure</text><path class="back" d="M415 164V198" marker-end="url(#b)"/><text class="mid rt" x="415" y="224">counts as wrong, and no judge is paid</text><path class="back" d="M736 164V198" marker-end="url(#b)"/><text class="mid rt" x="736" y="224">different: counts as wrong</text></svg></div><figcaption>The judge sees the question, the answer, what was meant and what was written. It is never told which model wrote it. If it breaks down or gives no clear verdict, a person reads the result.</figcaption></figure>
 </section>
-<section class="band sea"><h2>Ten cases stay unseen, or the score fools you</h2>
+<section class="band"><h2>Ten cases stay unseen, or the score fools you</h2>
   <p>Instructions that you improve on the same few cases get good at those cases. The unseen ones show whether the change works anywhere else.</p>
   <figure><div class="scroll"><svg viewBox="0 0 1120 236" role="img" aria-label="Practice cases are used while instructions are changed. The unseen cases are only counted. An attacker proposes new cases, and a person checks them."><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--route)"/></marker></defs><rect class="hot" x="4" y="80" width="210" height="84" rx="4"/><text class="mid onhot" x="109.0" y="118">Attacker</text><text class="mid onhot" style="font-weight:400" x="109.0" y="140">thinks of awkward answers</text><rect class="fill" x="310" y="80" width="190" height="84" rx="4"/><text class="mid inv" x="405.0" y="118">Person</text><text class="mid inv" style="font-weight:400" x="405.0" y="140">checks each new case</text><rect class="box" x="596" y="80" width="210" height="84" rx="4"/><text class="mid " x="701.0" y="118">20 practice cases</text><text class="mid soft" style="font-weight:400" x="701.0" y="140">read them, learn, change</text><rect class="box" x="906" y="80" width="210" height="84" rx="4"/><text class="mid " x="1011.0" y="118">10 unseen cases</text><text class="mid soft" style="font-weight:400" x="1011.0" y="140">only the count is shown</text><path class="arr" d="M214 122H306" marker-end="url(#a)"/><path class="arr" d="M500 122H592" marker-end="url(#a)"/><path class="arr" d="M806 122H902" marker-end="url(#a)"/><path class="back" d="M1011 164V206H701V168" marker-end="url(#b)"/><text class="mid rt" x="856" y="226">worse here? the change only fits the practice</text><path class="back" d="M650 80V40H109V76" marker-end="url(#b)"/><text class="mid rt" x="380" y="30">sees the practice cases only</text></svg></div><figcaption>Once somebody has studied an unseen case to change the instructions, it is a practice case. Move it over and write a new one.</figcaption></figure>
 </section>
-<section class="band"><h2>Test the judge before you believe it</h2>
+<section class="band sea"><h2>Test the judge before you believe it</h2>
   <p>A judge gets <b id="n"></b> pairs of sentences whose answer is already marked. Half mean the same in other words. Half differ in one small thing, such as "at least" for "at most". A judge that passes a wrong one does more harm than one that asks too often.</p>
   <table class="stack"><thead><tr><th>Judge</th><th>Wrong ones it passed</th><th>Right ones it refused</th><th>Unsure</th></tr></thead><tbody id="judges"></tbody></table>
   <p>Those two are the extremes. A useful judge is unsure now and then, and passes no wrong ones.</p>
 </section>
-<section class="band sea"><h2>Where a model from another company helps</h2>
+<section class="band"><h2>Where a model from another company helps</h2>
   <table class="stack"><thead><tr><th>Job</th><th>Use it?</th><th>Why</th></tr></thead><tbody>
   <tr><td data-l="Job">Attacker</td><td data-l="Use it?">Yes, first</td><td data-l="Why">It thinks of awkward answers that we didn't. It only needs made-up cases, and a person checks each one</td></tr>
   <tr><td data-l="Job">Judge of the evals</td><td data-l="Use it?">Yes, once it passes the test above</td><td data-l="Why">Models can prefer <a href="https://arxiv.org/abs/2404.13076">their own work</a>, so the writer shouldn't mark itself</td></tr>
   <tr><td data-l="Job">Judge of real answers</td><td data-l="Use it?">No</td><td data-l="Why">The person who answered already checks the words, and knows what they meant</td></tr></tbody></table>
   <p>Agreement is weak proof. Models from different companies <a href="https://arxiv.org/abs/2506.07962">often make the same mistake</a>. When two of them disagree, a person should look. When they agree, they can still both be wrong.</p>
 </section>
-<section class="band"><h2>Try it</h2>
+<section class="band sea"><h2>Try it</h2>
   <div class="code"><button type="button" id="copy">Copy</button><pre id="cmd">cd coordinator
 npm install
 npm run evals
@@ -105,7 +112,7 @@ npm run evals -- --against before.json
 # with Claude: this costs money, and stops at about $2
 npm run evals -- --claude</pre></div>
   <div class="two"><div><h3>What works</h3><ul><li>Thirty cases, run through the same program that runs every day</li><li>Any model can be the judge or the attacker: each is one small file</li><li>Every report says what a right result cost, how often the agent guessed, and how often it asked for nothing</li><li>The agent, the judge and the attacker share one limit on money</li></ul></div>
-  <div><h3>What isn't proved</h3><ul><li>No real model has done these thirty yet, as agent, judge or attacker</li><li>The cases and the marked pairs are made up, and nobody else has checked them yet. Read them before you rely on them</li><li>Thirty is few. One case more or less is often luck, so run it again before you believe a small change</li><li>Only the Record keeper has evals so far</li></ul></div></div>
+  <div><h3>What isn't proved</h3><ul><li>Claude did these thirty once. A Claude model also wrote the cases and compared the meaning, so they may share blind spots</li><li>No real model has been the judge or the attacker yet</li><li>The cases and the marked pairs are made up, and no person has checked them yet. Read them before you rely on them</li><li>Thirty is few. One case more or less is often luck, so run it again before you believe a small change</li><li>Only the Record keeper has evals so far</li></ul></div></div>
   <p>Read next: <a href="records.html">how an answer becomes a decision</a>, <a href="how-it-works.html">how the coordinator works</a>, or <a href="index.html">the full plan and the team process</a>.</p></section>
 </main>
 <script>
@@ -117,6 +124,7 @@ const kinds=[...new Set(DATA.results.map((o)=>o.kind))];
 $('grid').innerHTML=kinds.map((k)=>{const all=DATA.results.filter((o)=>o.kind===k),shut=all.filter((o)=>o.unseen).length;
   return `<div class="kind"><span>${esc(k)}</span><div>${all.filter((o)=>!o.unseen).map((o)=>{const [c,m,t]=look(o);return `<button type="button" class="${c}" data-id="${o.id}" aria-label="${esc(k)}, ${esc(of(o.id).question)} ${t}">${m}</button>`}).join('')}</div>${shut?`<b class="shut" title="Kept unseen" aria-label="${shut} kept unseen">${shut}</b>`:'<b class="shut" style="visibility:hidden"></b>'}</div>`}).join('');
 const says=(n)=>`${n.right} of ${n.cases}`;
+$('s1').textContent=says(DATA.practice);$('s2').textContent=says(DATA.unseen);$('s3').textContent=DATA.all.guesses;
 $('score').innerHTML=`Right: <b>${says(DATA.practice)}</b> in practice and <b>${says(DATA.unseen)}</b> unseen. It guessed ${DATA.all.guesses} times when it should have asked.`;
 function show(id){
   const o=DATA.results.find((x)=>x.id===id),c=of(id),row=(a,b)=>`<dt>${a}</dt><dd>${b}</dd>`,[,,t]=look(o);

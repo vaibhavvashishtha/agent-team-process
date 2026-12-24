@@ -1,6 +1,6 @@
 # An agent team for the whole development process
 
-**Version:** 9 · 24 Dec 2026 · **Status:** a plan, all **[proposed]** unless marked. The coordinator is built, and so are the Record keeper and the Reporter, all with stand-ins instead of an AI. Those two can also run on Claude. Both have passed a small practice there, on made-up examples
+**Version:** 10 · 24 Dec 2026 · **Status:** a plan, all **[proposed]** unless marked. The coordinator is built, and so are the Record keeper and the Reporter, all with stand-ins instead of an AI. Those two can also run on Claude. Both have passed a small practice there, on made-up examples
 **Read with:** [TEAM-PROCESS.md](TEAM-PROCESS.md), which it automates and does not replace
 
 ## 1. The plan in short
@@ -146,6 +146,7 @@ Write down the same numbers for two weeks of normal work first, or there is noth
 - **Some cases stay unseen.** Instructions are improved on the practice cases only. The unseen ones show whether that helps anywhere else.
 - **Plain code checks first,** then a judge compares the meaning, and a person reads what the judge is unsure about.
 - **The judge is tested too,** on pairs that are marked already.
+- **When an agent gets everything right, the cases are too easy.** They still show when a change makes it worse, but no longer when one makes it better. The Record keeper is there now, so it needs harder ones.
 - **A model from another company** may be the attacker, who thinks of new cases, or the judge. It sees made-up cases only. Its agreement is weak proof: different models [often make the same mistake](https://arxiv.org/abs/2506.07962). It never decides about real work.
 
 ## 12. What could go wrong
@@ -184,3 +185,4 @@ Write down the same numbers for two weeks of normal work first, or there is noth
 | 7 | 24 Dec 2026 | The Reporter summed up a made-up difficult morning with the real Claude, twice, for about $0.02 or less each time. The first run showed that the page never said which tasks a stuck or late task holds up. Now it does. Next: ten real answers, then two weeks of real mornings |
 | 8 | 24 Dec 2026 | Agents that run at a set time run in the cloud, with the laptop version as a backup for the first two good mornings |
 | 9 | 24 Dec 2026 | Evals for the Record keeper: thirty made-up cases, ten of them unseen, with a judge and an attacker that can be any company's model. Tried with stand-ins only. The Record keeper now sees current decisions, not replaced ones |
+| 10 | 24 Dec 2026 | The Record keeper got all thirty cases right with the real Claude, in one run of $0.24. No judge from another company yet: a Claude model wrote the cases and compared the meaning. Next: harder cases, and ten real answers |
