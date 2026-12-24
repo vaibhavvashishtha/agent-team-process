@@ -1,6 +1,7 @@
 // The people, modules and limits of one team, read from a file, and who may make which decision.
 import {readFileSync} from 'node:fs';
 import type {Item} from './engine.ts';
+import type {AgentName} from './route.ts';
 
 export interface Module {owner: string; folders: string[]; tests: string[]}
 export interface Limits {
@@ -11,6 +12,10 @@ export interface Limits {
 export interface Team {
   roles: {sponsor: string; lead: string; integrator: string; agentsOwner: string; deputy: string};
   people: string[]; modules: Record<string, Module>; limits: Limits;
+  /** The agents that run on Claude and cost money. Without this, every agent is a stand-in. */
+  claude?: AgentName[];
+  /** Which Claude model they use. */
+  model?: string;
 }
 
 export function checkTeam(team: Team): Team {
@@ -24,6 +29,7 @@ export function checkTeam(team: Team): Team {
     if (!m.folders.length || !m.tests.length || [...m.folders, ...m.tests].some((f) => !f.endsWith('/') || f.startsWith('/') || f.includes('..'))) wrong.push(`${name} needs folders and test folders inside the repo, each ending in "/"`);
   }
   for (const key of ['run', 'build', 'day', 'trial', 'minutes', 'changedLines', 'openPerReviewer', 'reviewers'] as const) if (!(team.limits?.[key] > 0)) wrong.push(`the limit "${key}" is missing or not above zero`);
+  if (team.claude !== undefined && !(Array.isArray(team.claude) && team.claude.every((n) => typeof n === 'string'))) wrong.push('"claude" must be a list of agents');
   if (wrong.length) throw Error('The team file is wrong: ' + wrong.join('; '));
   return team;
 }

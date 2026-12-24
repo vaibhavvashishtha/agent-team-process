@@ -1,14 +1,15 @@
 # The coordinator
 
 A plain program, not an AI, that takes an idea to a watched release. Agents do the steps, people make four decisions, and this
-program decides what may happen next. For now the agents are stand-ins: no AI, no keys, no cost.
+program decides what may happen next. Every agent starts as a stand-in: no AI, no keys, no cost. Two of them can also run on
+Claude: the Record keeper and the Reporter.
 
 **See it move:** [a recorded run](https://vaibhavvashishtha.github.io/agent-team-process/page/how-it-works.html), or
 [an answer on its way to the decision log](https://vaibhavvashishtha.github.io/agent-team-process/page/records.html).
 
 ## Try it
 
-You need Node 24. Nothing else: it uses no other packages when it runs.
+You need Node 24. The only package it uses when it runs is Anthropic's own, and only once you give an agent to Claude.
 
 ```bash
 npm install
@@ -108,6 +109,7 @@ These files are in `.state/`, which is not saved in git.
 | `src/engine.ts` | Moves work, and only along the route's allowed moves. Knows nothing about teams or agents |
 | `src/records.ts` | The decision log, its pages and the board |
 | `src/morning.ts` | Finds the problems and draws the morning page |
+| `src/claude.ts` | The Record keeper and the Reporter on Claude, and what each call costs |
 | `src/standins.ts` | Stand-in agents, and ways to make them misbehave |
 | `src/demo.ts`, `src/practice-*.ts` | The three practice runs |
 | `practice/answers.json` | Ten awkward answers that every Record keeper has to get right |
@@ -116,6 +118,43 @@ These files are in `.state/`, which is not saved in git.
 
 The engine supplies the allowed moves, the reminders and the diary's form. The coordinator adds who may decide, checked handovers,
 limits for a day and a trial, time limits, saved state, and a stop switch that fails safe.
+
+## Let Claude do two of the jobs
+
+**This costs money, and nobody has tried it with the real Claude yet.** It is tested against a made-up one. So try it on the ten
+made-up answers first:
+
+```bash
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+npm run answers -- --claude
+```
+
+It prints what each decision should mean next to what Claude wrote, and what it cost. Code checks the names, the numbers and the
+order of things; whether the words mean the same is for you to read. It stops at about $3; the last call can take it
+slightly over.
+
+If you are happy with it, copy `team.example.json` to `team.json`, put in your own team, and add:
+
+```json
+"claude": ["Record keeper", "Reporter"]
+```
+
+Every other agent stays a stand-in. Take the line out, and nothing uses Claude any more.
+
+```mermaid
+flowchart LR
+  code[Coordinator] -->|only what this step may see| claude[Claude, without any tools] -->|a filled-in form| check{Checks in plain code}
+  check -->|wrong, once| claude
+  check -->|right| person[A person, or the morning page]
+```
+
+- **What Claude sees:** the Record keeper sends the question, the answer and the decision log. The Reporter sends the facts of the
+  morning page. Both go to Anthropic, so check that your team may do that. The usual model, Claude Opus 5.6, keeps data for 30 days.
+- **What it can do:** nothing but fill in a form. It has no tools, no files and no keys.
+- **Money:** each call is counted at the prices in `src/claude.ts`, so check those now and then. A call that is cut off counts as the
+  most it can have cost. Set a spending limit in the Claude Console too: this program can only count what it knows about.
+- **If the model declines by mistake,** Anthropic's recommended second model may answer instead, at its own price.
+- **Another model:** add `"model": "claude-sonnet-5-6"`, for example. Only models with a known price are accepted.
 
 ## Put in your own agents
 
@@ -140,7 +179,8 @@ Start with `practise(agents)` from `src/practice-answers.ts`. Each step's form i
 
 ## Not here yet
 
-- **Real agents.** No AI has worked here yet, so nothing is really written, tested or released.
+- **Proof with a real AI.** The Record keeper and the Reporter can run on Claude, but nobody has done it yet. The other agents are
+  stand-ins, so nothing is really built, tested or released.
 - **GitHub.** A name given with `--by` is taken on trust until then, so don't use this for real approvals.
 - **More than one computer, or two steps at once.** State is in one folder, and steps run one after another.
 - **The Merger**, and every check of branches and pull requests. The morning page says that these were not checked.

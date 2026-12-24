@@ -10,8 +10,15 @@ It is a reference: read it, run it, and copy what is useful to you. All names an
 - Every handover is a fixed form that code checks. An agent never saves, merges or deploys anything itself.
 - Silence never counts as yes.
 
-**What works today:** the whole route, a Record keeper and a Reporter, all with stand-ins: no AI, no keys, no cost.
-**What doesn't yet:** a real AI behind any agent, and the connection to GitHub.
+**What you can use today**
+
+| Part | State |
+|---|---|
+| Coordinator: order of steps, approvals, money limits, stop switch, diary | Works |
+| Decision log and morning page | Work |
+| Record keeper and Reporter | Work as free stand-ins. Can run on Claude with your own key: tested against a made-up Claude, not yet with the real one |
+| Planner, Tester, Builder, Reviewer, Releaser | Stand-ins only |
+| Merger, and the connection to GitHub | Not built, so nothing real is built, merged or deployed |
 
 **See it without installing anything:** [the plan and process](https://vaibhavvashishtha.github.io/agent-team-process/page/) · [a recorded run](https://vaibhavvashishtha.github.io/agent-team-process/page/how-it-works.html) ·
 [an answer on its way to the decision log](https://vaibhavvashishtha.github.io/agent-team-process/page/records.html) · [a sample morning page](https://vaibhavvashishtha.github.io/agent-team-process/page/morning.html)
@@ -22,6 +29,7 @@ It is a reference: read it, run it, and copy what is useful to you. All names an
 |---|---|
 | See it work | [A recorded run](https://vaibhavvashishtha.github.io/agent-team-process/page/how-it-works.html), then [an answer on its way to the log](https://vaibhavvashishtha.github.io/agent-team-process/page/records.html) |
 | Run it | [coordinator/](coordinator/README.md): `npm install`, then `npm run demo` |
+| Let Claude do two of the jobs | [How, what it sees and what it costs](coordinator/README.md#let-claude-do-two-of-the-jobs) |
 | Put in your own agents | [The coordinator's guide](coordinator/README.md#put-in-your-own-agents) |
 | Use the way of working without agents | [TEAM-PROCESS.md](TEAM-PROCESS.md), section 10 |
 | Read the whole plan and its reasons | [AGENT-TEAM.md](AGENT-TEAM.md) |

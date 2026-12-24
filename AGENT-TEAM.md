@@ -1,6 +1,6 @@
 # An agent team for the whole development process
 
-**Version:** 4 · 24 Dec 2026 · **Status:** a plan, all **[proposed]** unless marked. The coordinator is built, and so are the Record keeper and the Reporter, all with stand-ins instead of an AI. No real agent has worked yet
+**Version:** 5 · 24 Dec 2026 · **Status:** a plan, all **[proposed]** unless marked. The coordinator is built, and so are the Record keeper and the Reporter, all with stand-ins instead of an AI. Those two can also run on Claude, but nobody has tried that with the real one yet
 **Read with:** [TEAM-PROCESS.md](TEAM-PROCESS.md), which it automates and does not replace
 
 ## 1. The plan in short
@@ -69,7 +69,7 @@ A small program, not an AI. For each piece of work it knows the stage, the next 
 5. **A stop switch.** One setting stops every agent. Anyone on the team may use it.
 6. **A diary.** Every step, decision and cost is kept, so any result can be traced.
 
-**This works, with stand-in agents.** It is in the `coordinator` folder, needs no other packages to run, and [an illustrated page](page/how-it-works.html) shows it running. The Record keeper and the Reporter run in it too, and [a second page](page/records.html) shows what they do. Still missing: the GitHub connection, the Merger, and a real AI behind any agent. Until GitHub is joined, it takes a person's name on trust.
+**This works, with stand-in agents.** It is in the `coordinator` folder, runs without an AI, and [an illustrated page](page/how-it-works.html) shows it running. The Record keeper and the Reporter run in it too, and [a second page](page/records.html) shows what they do. Still missing: the GitHub connection, the Merger, a real AI behind the other agents, and proof that the first two do well on Claude. Until GitHub is joined, it takes a person's name on trust.
 
 ## 6. Where people decide
 
@@ -121,7 +121,7 @@ Each step starts when the one before has met its "done when".
 | Step | What we build | Done when |
 |---|---|---|
 | **0. Ground** (built 23 Dec 2026) | Coordinator with stand-in agents, limits, stop switch, and a small practice project | A made-up idea goes from start to finish, every "no" and time-out included, without any AI or cost |
-| **1. Record keeper and Reporter** (built 23 Dec 2026 with stand-ins; not proved yet) | From an answer to the decision log, and the morning page. The nightly check of branches waits for the GitHub connection | Ten real answers are written down correctly |
+| **1. Record keeper and Reporter** (built, and can run on Claude since 24 Dec 2026; not proved yet) | From an answer to the decision log, and the morning page. The nightly check of branches waits for the GitHub connection | Ten real answers are written down correctly |
 | **2. Reviewer and Tester** | Both, on work people wrote | They catch every planted bug, and 7 in 10 findings are worth fixing |
 | **3. Planner** | The five planning activities | Three ideas get through both approvals with small changes |
 | **4. Builder** | Small tasks in one module | Ten tasks merged, none taken out later |
@@ -172,3 +172,4 @@ Write down the same numbers for two weeks of normal work first, or there is noth
 | 2 | 23 Dec 2026 | Step 0 built: coordinator, limits, stop switch and practice run, with stand-in agents |
 | 3 | 23 Dec 2026 | Record keeper and Reporter built with stand-ins: ten made-up answers right. Ten real answers still to do |
 | 4 | 24 Dec 2026 | Correction: no project joins every branch at night yet. One checks only its team branch |
+| 5 | 24 Dec 2026 | The Record keeper and the Reporter can run on Claude, tested against a made-up one. Next: the ten made-up answers with the real one, then ten real answers |

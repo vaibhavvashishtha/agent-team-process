@@ -4,12 +4,12 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
 import {Coordinator} from './coordinator.ts';
-import {standIns} from './standins.ts';
+import {chooseAgents} from './claude.ts';
 import {Records} from './records.ts';
 import {FileStore} from './store.ts';
 import {readTeam} from './team.ts';
 
-const HELP = `usage: node src/cli.ts <command>          (stand-in agents only: no AI, no cost)
+const HELP = `usage: node src/cli.ts <command>          (stand-in agents, unless the team file has "claude")
   idea "<words>"                              take in a new idea
   work                                        do every step that needs no person
   status                                      where everything is, and who has to decide
@@ -31,14 +31,15 @@ async function main() {
   const here = (f: string) => fileURLToPath(new URL('../' + f, import.meta.url)), say = console.log;
   if (!command) return say(HELP);
   const team = readTeam(values.team ?? here(existsSync(here('team.json')) ? 'team.json' : 'team.example.json'));
-  const store = new FileStore(values.state ?? here('.state')), c = new Coordinator(store, team, standIns(), new Records(values.records ?? join(store.folder, 'records')));
+  const store = new FileStore(values.state ?? here('.state')), c = new Coordinator(store, team, await chooseAgents(team), new Records(values.records ?? join(store.folder, 'records')));
   const by = () => {if (!values.by) throw Error('Say who you are with --by <name>'); return values.by;};
   const status = () => {
     if (c.store.isStopped()) say(`STOPPED by ${c.store.whoStopped()}\n`);
     for (const i of c.all().filter((x) => !x.data.facts)) say(`${i.key.padEnd(12)} ${i.state.padEnd(20)} ${String(i.data.title)}`);
     for (const w of c.waiting()) say(`\n${w.item.key}: ${w.label}${c.why(w.item)}\n  ${w.missing.map((n) => `${n.as}: ${n.who.join(' or ')}`).join('\n  ')}\n  choices: ${c.choices(w.item).join(', ')}`);
+    say(`\nOn Claude: ${team.claude?.join(', ') || 'nobody. Every agent is a stand-in'}`);
     const s = c.spent();
-    say(`\nSpent today ${usd(s.today)} of ${usd(team.limits.day)}, in the trial ${usd(s.trial)} of ${usd(team.limits.trial)}`);
+    say(`Spent today ${usd(s.today)} of ${usd(team.limits.day)}, in the trial ${usd(s.trial)} of ${usd(team.limits.trial)}`);
   };
   switch (command) {
     case 'idea': return say(`Added ${await c.addIdea(rest.join(' '))}`);
