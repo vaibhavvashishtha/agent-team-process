@@ -16,6 +16,7 @@ npm install
 npm run demo      # one made-up idea, from start to finish
 npm run answers   # ten awkward answers, from the question to the decision log
 npm run morning   # a made-up difficult morning, as a page
+npm run evals     # thirty more answers, and a score
 npm test          # every no, return, question, time-out, limit, stop and crash
 npm run check     # types
 node src/cli.ts   # the list of commands
@@ -113,6 +114,8 @@ These files are in `.state/`, which is not saved in git.
 | `src/standins.ts` | Stand-in agents, and ways to make them misbehave |
 | `src/demo.ts`, `src/practice-*.ts` | The three practice runs |
 | `practice/answers.json` | Ten awkward answers that every Record keeper has to get right |
+| `src/evals.ts` | Runs the evals, asks the judge, compares two runs, takes new cases from an attacker |
+| `evals/` | Thirty cases, twenty marked pairs to test a judge with, and an empty judge to copy |
 | `agents/` | One page for each agent we have described: its job, its limits, and instructions for a model |
 | `team.example.json` | Made-up people and the proposed limits. Copy it to `team.json` for a real team |
 
@@ -153,13 +156,52 @@ flowchart LR
   check -->|right| person[A person, or the morning page]
 ```
 
-- **What Claude sees:** the Record keeper sends the question, the answer and the decision log. The Reporter sends the facts of the
+- **What Claude sees:** the Record keeper sends the question, the answer and the current decisions. The Reporter sends the facts of the
   morning page. Both go to Anthropic, so check that your team may do that. The usual model, Claude Opus 5.6, keeps data for 30 days.
 - **What it can do:** nothing but fill in a form. It has no tools, no files and no keys.
 - **Money:** each call is counted at the prices in `src/claude.ts`, so check those now and then. A call that is cut off counts as the
   most it can have cost. Set a spending limit in the Claude Console too: this program can only count what it knows about.
 - **If the model declines by mistake,** Anthropic's recommended second model may answer instead, at its own price.
 - **Another model:** add `"model": "claude-sonnet-5-6"`, for example. Only models with a known price are accepted.
+
+## Find out whether an agent is any good
+
+`npm run answers` shows that ten answers travel the whole way into the log. The evals ask something else: how good is the Record
+keeper's judgement, and did your last change make it better or worse? [See a recorded run](https://vaibhavvashishtha.github.io/agent-team-process/page/evals.html).
+
+```mermaid
+flowchart LR
+  case[A case] --> keeper[Record keeper] --> code{Plain code: words, numbers, orders} -->|nothing wrong| judge{Judge: same meaning?} -->|unsure| person[A person reads it]
+  code -->|wrong| no[Counts as wrong]
+  judge -->|different| no
+  judge -->|same| yes[Counts as right]
+```
+
+```bash
+npm run evals                               # free, with stand-ins
+npm run evals -- --save before.json         # keep a run, then change agents/record-keeper.md
+npm run evals -- --against before.json      # what got better, and what got worse
+npm run evals -- --claude --judge judge.ts  # real models: this costs money, and stops at about $2
+```
+
+- **Twenty cases are for practice, ten stay unseen.** Reports only count the unseen ones. If you study one to improve the
+  instructions, move it to the practice cases and write a new one. Nothing can stop you from opening the file: this is an agreement.
+- **"Right" can still need reading.** The report says how many results the judge was unsure about. With the stand-in judge, that is
+  every result in other words than expected.
+- **Thirty is few.** One case more or less is often luck. Run it again before you believe a small change.
+- **Not tried with a real model yet.** At the $0.01 a call of the first trial, one run would cost about $0.35 without a judge.
+
+**A judge or an attacker from any company** is one file with one function. Copy `evals/judge-yes.mjs`, call your model in it, and
+report the cost. No company is built in. What a judge reads can hold hidden orders too, so give it no tools. Send it made-up cases only,
+unless your team agrees that the other company may see more.
+
+```bash
+npm run evals -- --check-judge --judge judge.ts   # first: is the judge itself any good?
+npm run evals -- --attack --attacker attacker.ts  # proposes new cases in evals/proposed.json
+```
+
+An attacker gets the practice cases and hands back a list of cases in the same form. They count for nothing until a person has
+read them, copied them over and taken out `"proposed"`.
 
 ## Put in your own agents
 

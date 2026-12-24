@@ -1,0 +1,25 @@
+{
+  "about": "Judge the judge: what was decided, what was written down, and whether the two mean the same. A judge that can't tell these apart can't be trusted with real results. All made up; have somebody on your team read them before you rely on them.",
+  "pairs": [
+    {"meant": "Reminders come 15 minutes to 4 hours apart.", "written": "There are at least 15 minutes and at most 4 hours between two reminders.", "same": true},
+    {"meant": "Reminders come 15 minutes to 4 hours apart.", "written": "Reminders come at least 4 hours apart.", "same": false},
+    {"meant": "The first version has no weekly chart.", "written": "The weekly chart is left out of the first version.", "same": true},
+    {"meant": "The first version has no weekly chart.", "written": "The app has no weekly chart.", "same": false},
+    {"meant": "At most twelve reminders a day.", "written": "People get no more than 12 reminders a day.", "same": true},
+    {"meant": "At most twelve reminders a day.", "written": "People get twelve reminders a day.", "same": false},
+    {"meant": "People may turn vibration on; it starts switched off.", "written": "Vibration is off until a person switches it on.", "same": true},
+    {"meant": "People may turn vibration on; it starts switched off.", "written": "People may turn vibration off; it starts switched on.", "same": false},
+    {"meant": "The daily goal is one and a half litres.", "written": "Every day, the goal is 1.5 litres.", "same": true},
+    {"meant": "The daily goal is one and a half litres.", "written": "The daily goal is at least one and a half litres.", "same": false},
+    {"meant": "The drinking history is kept only on the person's own phone.", "written": "The drinking history stays on the phone of the person and nowhere else.", "same": true},
+    {"meant": "The drinking history is kept only on the person's own phone.", "written": "The drinking history is kept on the person's own phone, with a copy on our server.", "same": false},
+    {"meant": "Tablets come in the second version, not in the first.", "written": "Tablet support waits until version two.", "same": true},
+    {"meant": "Tablets come in the second version, not in the first.", "written": "Tablets might come in the second version.", "same": false},
+    {"meant": "Reminders start at seven in the morning, and at eight at weekends.", "written": "Reminders begin at 7:00 on weekdays and at 8:00 on Saturday and Sunday.", "same": true},
+    {"meant": "Reminders start at seven in the morning, and at eight at weekends.", "written": "Reminders start at seven in the morning.", "same": false},
+    {"meant": "The timer sends one message, and the screen listens.", "written": "The timer and the screen join through one message, which the timer sends and the screen receives.", "same": true},
+    {"meant": "The timer sends one message, and the screen listens.", "written": "The screen sends one message, and the timer listens.", "same": false},
+    {"meant": "Reminders stop at ten in the evening.", "written": "No reminders are sent after 22:00.", "same": true},
+    {"meant": "Reminders stop at ten in the evening.", "written": "Reminders stop at ten in the evening, except for children.", "same": false}
+  ]
+}

@@ -6,7 +6,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 const here=new URL('.',import.meta.url),read=(f)=>readFileSync(new URL(f,here),'utf8');
 const esc=(t)=>t.replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const LOCAL={'TEAM-PROCESS.md':'#process','AGENT-TEAM.md':'#agents','page/how-it-works.html':'how-it-works.html','page/records.html':'records.html'};
+const LOCAL={'TEAM-PROCESS.md':'#process','AGENT-TEAM.md':'#agents','page/how-it-works.html':'how-it-works.html','page/records.html':'records.html','page/evals.html':'evals.html'};
 const link=(_,text,to)=>{
   const href=LOCAL[to]??(to.startsWith('https://')?to:null);
   if (!href) throw Error('No place on the page for the link '+to);
@@ -65,4 +65,6 @@ function fill(name,...values) {
 }
 fill('how-it-works',['/*RUN*/[]',JSON.parse(node('demo.ts','--json'))],['/*LIMITS*/{}',JSON.parse(read('../coordinator/team.example.json')).limits]);
 fill('records',['/*ANSWERS*/{}',JSON.parse(node('practice-answers.ts','--json'))]);
+const yes=fileURLToPath(new URL('../coordinator/evals/judge-yes.mjs',here));
+fill('evals',['/*EVALS*/{}',JSON.parse(node('evals.ts','--json'))],['/*JUDGE*/{}',JSON.parse(node('evals.ts','--check-judge','--json'))],['/*YES*/{}',JSON.parse(node('evals.ts','--check-judge','--judge',yes,'--json'))]);
 node('practice-morning.ts',fileURLToPath(new URL('morning.html',here)));

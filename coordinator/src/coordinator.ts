@@ -181,7 +181,7 @@ export class Coordinator implements Services {
 
   // ---- running one agent ----
   async runAgent(step: string, ctx: StepContext<Services>): Promise<StepResult> {
-    const s = AGENT_STEPS[step], data = {...ctx.item.data, ...(step === 'write_up' ? {decisions: this.records.decisions()} : {})} as Record<string, any>, most = this.mostFor(step);
+    const s = AGENT_STEPS[step], data = {...ctx.item.data, ...(step === 'write_up' ? {decisions: this.records.decisions().filter(isCurrent)} : {})} as Record<string, any>, most = this.mostFor(step);
     // The same step started again and again without an end means that it brings the whole program down.
     const starts = this.store.log.filter((e) => e.itemId === ctx.item.id && e.type === 'step.start' && e.at_state === step && e.at >= ctx.item.enteredAt).length;
     if (starts > TRIES) throw Error(`This step was cut off ${starts - 1} times`);

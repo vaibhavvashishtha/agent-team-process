@@ -13,7 +13,8 @@
     "test": "node --test test/*.test.ts",
     "demo": "node src/demo.ts",
     "answers": "node src/practice-answers.ts",
-    "morning": "node src/practice-morning.ts"
+    "morning": "node src/practice-morning.ts",
+    "evals": "node src/evals.ts"
   },
   "devDependencies": {
     "@types/node": "22.15.30",
