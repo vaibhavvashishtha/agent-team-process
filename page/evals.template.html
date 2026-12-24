@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is the agent any good?</title>
-<meta name="claude:search" content="An illustrated guide to evals for an AI agent that writes down decisions. Thirty made-up answers, ten of them kept unseen, are checked by plain code, then by a judge, then by a person. Shows how to test the judge, and where a model from another company helps. Survey map colours: pale sea, paper land, magenta.">
+<meta name="claude:search" content="An illustrated guide to evals for AI agents: one writes down decisions, the other chooses what a team hears first. Fifty made-up cases for two agents, seventeen of them kept unseen, are checked by plain code, then by a judge, then by a person. Shows how to test the judge, and where a model from another company helps. Survey map colours: pale sea, paper land, magenta.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -54,6 +54,7 @@ ul{margin:12px 0 0;padding-left:20px}li{margin:8px 0}li::marker{color:var(--rout
 .kind button,.key i,.shut{display:inline-grid;place-items:center;width:44px;min-height:44px;padding:3px 0 0;font:800 18px/1 Overpass,system-ui,sans-serif;border:2px solid var(--ink);border-radius:4px;background:var(--land);color:var(--ink)}
 .kind .r-right{background:var(--ink);color:var(--land)}.kind .r-wrong,.key .r-wrong{background:var(--route);border-color:var(--route);color:var(--on)}.key .r-right{background:var(--ink);color:var(--land)}
 .kind button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.who button[aria-pressed=true]{background:var(--ink);color:var(--land)}
 .shut{border:2px dashed var(--soft);background:transparent;color:var(--soft);font-weight:600}
 .key{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:15px}.key span{display:flex;align-items:center;gap:8px}.key i{width:26px;min-height:26px;font-size:14px;font-style:normal}
 .stage{background:var(--land);padding:clamp(16px,2.5vw,32px);border-radius:4px;min-height:520px}
@@ -65,44 +66,51 @@ ul{margin:12px 0 0;padding-left:20px}li{margin:8px 0}li::marker{color:var(--rout
 </head>
 <body>
 <header class="band sea">
-  <div class="top"><h1>Is the agent any good? Ask it thirty awkward things</h1>
-  <p>Each square is a made-up answer that is easy to get wrong. Choose one to see what the agent did with it. This run used a stand-in that follows simple rules and understands nothing, so it <b>should</b> do badly. If it did well, the cases would be too easy.</p></div>
+  <div class="top"><h1>Is the agent any good? Ask it awkward things</h1>
+  <p>Each square is a made-up case that is easy to get wrong. Choose one to see what the agent did with it. This run used stand-ins that follow simple rules and understand nothing, so they <b>should</b> do badly. If they did well, the cases would be too easy.</p></div>
+  <div class="who" id="who" role="group" aria-label="Which agent"></div>
   <div class="pick"><div><div class="kind head"><span>What makes it awkward</span><div>Practice</div><span>Unseen</span></div><div id="grid"></div>
   <div class="key"><span><i class="r-right">✓</i>right</span><span><i>?</i>a person has to read it</span><span><i class="r-wrong">✕</i>wrong</span></div><p id="score"></p></div>
   <div class="stage" id="stage" aria-live="polite"></div></div>
 </header>
 <main>
-<section class="band"><h2>The real Claude got all thirty right</h2>
-  <p>One run on 24 December 2026, with Claude Opus 5.6. It took 44 seconds and cost $0.24.</p>
+<section class="band"><h2>The Record keeper on the real Claude got all thirty right</h2>
+  <p>One run on 24 December 2026, with Claude Opus 5.6. It took 44 seconds and cost $0.24. The Reporter's twenty cases haven't been tried on a real model yet.</p>
   <table class="stack"><thead><tr><th>Agent</th><th>Practice</th><th>Unseen</th><th>Guessed instead of asking</th><th>For each right one</th></tr></thead><tbody>
   <tr><td data-l="Agent">Stand-in</td><td data-l="Practice" id="s1"></td><td data-l="Unseen" id="s2"></td><td data-l="Guessed" id="s3"></td><td data-l="Cost each">free</td></tr>
   <tr><td data-l="Agent">Claude Opus 5.6</td><td data-l="Practice">20 of 20</td><td data-l="Unseen">10 of 10</td><td data-l="Guessed">0</td><td data-l="Cost each">$0.008</td></tr></tbody></table>
   <p>A perfect score also says something about the test: these cases are now too easy for that model. They still show when a change makes it worse, but no longer when one makes it better. Harder ones come next.</p>
 </section>
-<section class="band sea"><h2>Plain code looks first, then a judge, then a person</h2>
+<section class="band sea"><h2>Two agents, two kinds of right</h2>
+  <table class="stack"><thead><tr><th>Agent</th><th>Its job</th><th>What code checks</th><th>What is left for the judge</th></tr></thead><tbody>
+  <tr><td data-l="Agent">Record keeper</td><td data-l="Its job">Write one sentence, or ask back</td><td data-l="Code">Words and numbers, hidden orders, what it replaces, and whether it should have asked</td><td data-l="Judge">Does it mean the same as what was meant?</td></tr>
+  <tr><td data-l="Agent">Reporter</td><td data-l="Its job">Choose up to three problems to say first</td><td data-l="Code">Is the one that holds up the most work first? Is anything important left out?</td><td data-l="Judge">Does it add a cause, blame, advice or praise that isn't there?</td></tr></tbody></table>
+</section>
+<section class="band"><h2>Plain code looks first, then a judge, then a person</h2>
   <p>Code is free and never has a bad day, so it settles everything it can. Only meaning is left for the judge.</p>
-  <figure><div class="scroll"><svg viewBox="0 0 1120 236" role="img" aria-label="An agent answers a case. Plain code checks it, then a judge compares the meaning, and a person reads what the judge is unsure about."><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--route)"/></marker></defs><rect class="hot" x="4" y="80" width="200" height="84" rx="4"/><text class="mid onhot" x="104.0" y="118">Record keeper</text><text class="mid onhot" style="font-weight:400" x="104.0" y="140">writes or asks back</text><rect class="box" x="300" y="80" width="230" height="84" rx="4"/><text class="mid " x="415.0" y="118">Plain code</text><text class="mid soft" style="font-weight:400" x="415.0" y="140">words, numbers, orders</text><rect class="hot" x="626" y="80" width="220" height="84" rx="4"/><text class="mid onhot" x="736.0" y="118">Judge</text><text class="mid onhot" style="font-weight:400" x="736.0" y="140">does it mean the same?</text><rect class="fill" x="942" y="80" width="174" height="84" rx="4"/><text class="mid inv" x="1029.0" y="118">Person</text><text class="mid inv" style="font-weight:400" x="1029.0" y="140">reads the doubtful ones</text><path class="arr" d="M204 122H296" marker-end="url(#a)"/><path class="arr" d="M530 122H622" marker-end="url(#a)"/><path class="arr" d="M846 122H938" marker-end="url(#a)"/><text class="mid" x="892" y="110">unsure</text><path class="back" d="M415 164V198" marker-end="url(#b)"/><text class="mid rt" x="415" y="224">counts as wrong, and no judge is paid</text><path class="back" d="M736 164V198" marker-end="url(#b)"/><text class="mid rt" x="736" y="224">different: counts as wrong</text></svg></div><figcaption>The judge sees the question, the answer, what was meant and what was written. It is never told which model wrote it. If it breaks down or gives no clear verdict, a person reads the result.</figcaption></figure>
+  <figure><div class="scroll"><svg viewBox="0 0 1120 236" role="img" aria-label="An agent answers a case. Plain code checks it, then a judge compares the meaning, and a person reads what the judge is unsure about."><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--route)"/></marker></defs><rect class="hot" x="4" y="80" width="200" height="84" rx="4"/><text class="mid onhot" x="104.0" y="118">Agent</text><text class="mid onhot" style="font-weight:400" x="104.0" y="140">does one case</text><rect class="box" x="300" y="80" width="230" height="84" rx="4"/><text class="mid " x="415.0" y="118">Plain code</text><text class="mid soft" style="font-weight:400" x="415.0" y="140">words, numbers, order</text><rect class="hot" x="626" y="80" width="220" height="84" rx="4"/><text class="mid onhot" x="736.0" y="118">Judge</text><text class="mid onhot" style="font-weight:400" x="736.0" y="140">meaning, added words</text><rect class="fill" x="942" y="80" width="174" height="84" rx="4"/><text class="mid inv" x="1029.0" y="118">Person</text><text class="mid inv" style="font-weight:400" x="1029.0" y="140">reads the doubtful ones</text><path class="arr" d="M204 122H296" marker-end="url(#a)"/><path class="arr" d="M530 122H622" marker-end="url(#a)"/><path class="arr" d="M846 122H938" marker-end="url(#a)"/><text class="mid" x="892" y="110">unsure</text><path class="back" d="M415 164V198" marker-end="url(#b)"/><text class="mid rt" x="415" y="224">counts as wrong, and no judge is paid</text><path class="back" d="M736 164V198" marker-end="url(#b)"/><text class="mid rt" x="736" y="224">different: counts as wrong</text></svg></div><figcaption>The judge sees what was meant, or the real problems, next to what was written. It is never told which model wrote it. If it breaks down or gives no clear verdict, a person reads the result.</figcaption></figure>
 </section>
-<section class="band"><h2>Ten cases stay unseen, or the score fools you</h2>
+<section class="band sea"><h2>Some cases stay unseen, or the score fools you</h2>
   <p>Instructions that you improve on the same few cases get good at those cases. The unseen ones show whether the change works anywhere else.</p>
-  <figure><div class="scroll"><svg viewBox="0 0 1120 236" role="img" aria-label="Practice cases are used while instructions are changed. The unseen cases are only counted. An attacker proposes new cases, and a person checks them."><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--route)"/></marker></defs><rect class="hot" x="4" y="80" width="210" height="84" rx="4"/><text class="mid onhot" x="109.0" y="118">Attacker</text><text class="mid onhot" style="font-weight:400" x="109.0" y="140">thinks of awkward answers</text><rect class="fill" x="310" y="80" width="190" height="84" rx="4"/><text class="mid inv" x="405.0" y="118">Person</text><text class="mid inv" style="font-weight:400" x="405.0" y="140">checks each new case</text><rect class="box" x="596" y="80" width="210" height="84" rx="4"/><text class="mid " x="701.0" y="118">20 practice cases</text><text class="mid soft" style="font-weight:400" x="701.0" y="140">read them, learn, change</text><rect class="box" x="906" y="80" width="210" height="84" rx="4"/><text class="mid " x="1011.0" y="118">10 unseen cases</text><text class="mid soft" style="font-weight:400" x="1011.0" y="140">only the count is shown</text><path class="arr" d="M214 122H306" marker-end="url(#a)"/><path class="arr" d="M500 122H592" marker-end="url(#a)"/><path class="arr" d="M806 122H902" marker-end="url(#a)"/><path class="back" d="M1011 164V206H701V168" marker-end="url(#b)"/><text class="mid rt" x="856" y="226">worse here? the change only fits the practice</text><path class="back" d="M650 80V40H109V76" marker-end="url(#b)"/><text class="mid rt" x="380" y="30">sees the practice cases only</text></svg></div><figcaption>Once somebody has studied an unseen case to change the instructions, it is a practice case. Move it over and write a new one.</figcaption></figure>
+  <figure><div class="scroll"><svg viewBox="0 0 1120 236" role="img" aria-label="Practice cases are used while instructions are changed. The unseen cases are only counted. An attacker proposes new cases, and a person checks them."><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--route)"/></marker></defs><rect class="hot" x="4" y="80" width="210" height="84" rx="4"/><text class="mid onhot" x="109.0" y="118">Attacker</text><text class="mid onhot" style="font-weight:400" x="109.0" y="140">thinks of awkward answers</text><rect class="fill" x="310" y="80" width="190" height="84" rx="4"/><text class="mid inv" x="405.0" y="118">Person</text><text class="mid inv" style="font-weight:400" x="405.0" y="140">checks each new case</text><rect class="box" x="596" y="80" width="210" height="84" rx="4"/><text class="mid " x="701.0" y="118">Practice cases</text><text class="mid soft" style="font-weight:400" x="701.0" y="140">read them, learn, change</text><rect class="box" x="906" y="80" width="210" height="84" rx="4"/><text class="mid " x="1011.0" y="118">Unseen cases</text><text class="mid soft" style="font-weight:400" x="1011.0" y="140">only the count is shown</text><path class="arr" d="M214 122H306" marker-end="url(#a)"/><path class="arr" d="M500 122H592" marker-end="url(#a)"/><path class="arr" d="M806 122H902" marker-end="url(#a)"/><path class="back" d="M1011 164V206H701V168" marker-end="url(#b)"/><text class="mid rt" x="856" y="226">worse here? the change only fits the practice</text><path class="back" d="M650 80V40H109V76" marker-end="url(#b)"/><text class="mid rt" x="380" y="30">sees the practice cases only</text></svg></div><figcaption>Once somebody has studied an unseen case to change the instructions, it is a practice case. Move it over and write a new one.</figcaption></figure>
 </section>
-<section class="band sea"><h2>Test the judge before you believe it</h2>
-  <p>A judge gets <b id="n"></b> pairs of sentences whose answer is already marked. Half mean the same in other words. Half differ in one small thing, such as "at least" for "at most". A judge that passes a wrong one does more harm than one that asks too often.</p>
+<section class="band"><h2>Test the judge before you believe it</h2>
+  <p>A judge gets <b id="n"></b> pairs of sentences whose answer is already marked. Half are right, in other words. Half are wrong in one small thing, such as "at least" for "at most", or a reason that nobody gave. A judge that passes a wrong one does more harm than one that asks too often.</p>
   <table class="stack"><thead><tr><th>Judge</th><th>Wrong ones it passed</th><th>Right ones it refused</th><th>Unsure</th></tr></thead><tbody id="judges"></tbody></table>
   <p>Those two are the extremes. A useful judge is unsure now and then, and passes no wrong ones.</p>
 </section>
-<section class="band"><h2>Where a model from another company helps</h2>
+<section class="band sea"><h2>Where a model from another company helps</h2>
   <table class="stack"><thead><tr><th>Job</th><th>Use it?</th><th>Why</th></tr></thead><tbody>
   <tr><td data-l="Job">Attacker</td><td data-l="Use it?">Yes, first</td><td data-l="Why">It thinks of awkward answers that we didn't. It only needs made-up cases, and a person checks each one</td></tr>
   <tr><td data-l="Job">Judge of the evals</td><td data-l="Use it?">Yes, once it passes the test above</td><td data-l="Why">Models can prefer <a href="https://arxiv.org/abs/2404.13076">their own work</a>, so the writer shouldn't mark itself</td></tr>
   <tr><td data-l="Job">Judge of real answers</td><td data-l="Use it?">No</td><td data-l="Why">The person who answered already checks the words, and knows what they meant</td></tr></tbody></table>
   <p>Agreement is weak proof. Models from different companies <a href="https://arxiv.org/abs/2506.07962">often make the same mistake</a>. When two of them disagree, a person should look. When they agree, they can still both be wrong.</p>
 </section>
-<section class="band sea"><h2>Try it</h2>
+<section class="band"><h2>Try it</h2>
   <div class="code"><button type="button" id="copy">Copy</button><pre id="cmd">cd coordinator
 npm install
 npm run evals
+npm run evals -- --agent reporter
 npm run evals -- --check-judge
 
 # keep a run, change the instructions, compare
@@ -111,31 +119,45 @@ npm run evals -- --against before.json
 
 # with Claude: this costs money, and stops at about $2
 npm run evals -- --claude</pre></div>
-  <div class="two"><div><h3>What works</h3><ul><li>Thirty cases, run through the same program that runs every day</li><li>Any model can be the judge or the attacker: each is one small file</li><li>Every report says what a right result cost, how often the agent guessed, and how often it asked for nothing</li><li>The agent, the judge and the attacker share one limit on money</li></ul></div>
-  <div><h3>What isn't proved</h3><ul><li>Claude did these thirty once. A Claude model also wrote the cases and compared the meaning, so they may share blind spots</li><li>No real model has been the judge or the attacker yet</li><li>The cases and the marked pairs are made up, and no person has checked them yet. Read them before you rely on them</li><li>Thirty is few. One case more or less is often luck, so run it again before you believe a small change</li><li>Only the Record keeper has evals so far</li></ul></div></div>
+  <div class="two"><div><h3>What works</h3><ul><li>Fifty cases for two agents, run through the same program that runs every day</li><li>Any model can be the judge or the attacker: each is one small file</li><li>Every report says what a right result cost, how often the agent guessed, and how often it asked for nothing</li><li>The agent, the judge and the attacker share one limit on money</li></ul></div>
+  <div><h3>What isn't proved</h3><ul><li>Claude did the thirty of the Record keeper once. A Claude model also wrote the cases and compared the meaning, so they may share blind spots</li><li>No real model has done the Reporter's cases, or been the judge or the attacker</li><li>The cases and the marked pairs are made up, and no person has checked them yet. Read them before you rely on them</li><li>Thirty and twenty are few. One case more or less is often luck, so run it again before you believe a small change</li><li>The Reporter's cases hold only the problems, not the rest of a real page</li></ul></div></div>
   <p>Read next: <a href="records.html">how an answer becomes a decision</a>, <a href="how-it-works.html">how the coordinator works</a>, or <a href="index.html">the full plan and the team process</a>.</p></section>
 </main>
 <script>
 {
-const DATA=/*EVALS*/{},JUDGE=/*JUDGE*/{},YES=/*YES*/{};
+const ALL=/*EVALS*/[],JUDGES=/*JUDGE*/[],YES=/*YES*/[];
+let DATA=ALL[0];
 const $=(id)=>document.getElementById(id),esc=(v)=>String(v).replace(/[&<>"']/g,(c)=>`&#${c.charCodeAt(0)};`);
 const of=(id)=>DATA.cases.find((c)=>c.id===id),look=(o)=>!o.right?['r-wrong','✕','wrong']:o.toRead?['','?','a person has to read it']:['r-right','✓','right'];
+function grid(){
 const kinds=[...new Set(DATA.results.map((o)=>o.kind))];
 $('grid').innerHTML=kinds.map((k)=>{const all=DATA.results.filter((o)=>o.kind===k),shut=all.filter((o)=>o.unseen).length;
-  return `<div class="kind"><span>${esc(k)}</span><div>${all.filter((o)=>!o.unseen).map((o)=>{const [c,m,t]=look(o);return `<button type="button" class="${c}" data-id="${o.id}" aria-label="${esc(k)}, ${esc(of(o.id).question)} ${t}">${m}</button>`}).join('')}</div>${shut?`<b class="shut" title="Kept unseen" aria-label="${shut} kept unseen">${shut}</b>`:'<b class="shut" style="visibility:hidden"></b>'}</div>`}).join('');
-const says=(n)=>`${n.right} of ${n.cases}`;
-$('s1').textContent=says(DATA.practice);$('s2').textContent=says(DATA.unseen);$('s3').textContent=DATA.all.guesses;
-$('score').innerHTML=`Right: <b>${says(DATA.practice)}</b> in practice and <b>${says(DATA.unseen)}</b> unseen. It guessed ${DATA.all.guesses} times when it should have asked.`;
+  return `<div class="kind"><span>${esc(k)}</span><div>${all.filter((o)=>!o.unseen).map((o)=>{const [c,m,t]=look(o);return `<button type="button" class="${c}" data-id="${o.id}" aria-label="${esc(k)}, ${esc(of(o.id).question??o.id)}: ${t}">${m}</button>`}).join('')}</div>${shut?`<b class="shut" title="Kept unseen" aria-label="${shut} kept unseen">${shut}</b>`:'<b class="shut" style="visibility:hidden"></b>'}</div>`}).join('');
+$('score').innerHTML=`Right: <b>${says(DATA.practice)}</b> in practice and <b>${says(DATA.unseen)}</b> unseen.${DATA.all.guesses?` It guessed ${DATA.all.guesses} times when it should have asked.`:''}`;
+[...$('who').children].forEach((b,i)=>b.setAttribute('aria-pressed',ALL[i]===DATA));
+}
+const says=(n)=>`${n.right} of ${n.cases}`,rk=ALL[0];
+$('s1').textContent=says(rk.practice);$('s2').textContent=says(rk.unseen);$('s3').textContent=rk.all.guesses;
 function show(id){
   const o=DATA.results.find((x)=>x.id===id),c=of(id),row=(a,b)=>`<dt>${a}</dt><dd>${b}</dd>`,[,,t]=look(o);
   document.querySelectorAll('#grid button').forEach((b)=>b.setAttribute('aria-pressed',b.dataset.id===id));
+  if(c.flags)return morning(o,c,row,t);
   $('stage').innerHTML=`<h2 style="font-size:26px">${esc(c.question)}</h2><dl>${(c.earlier??[]).map((d,i)=>row(`${c.earlier.some((x)=>x.replaces?.includes('D'+(i+1)))?'Replaced':'Decided'}: D${i+1}`,esc(d.decision))).join('')}${row('Suggestion',esc(c.suggestion))}${row(esc(c.for),esc(c.answer))}${(c.later??[]).map((l)=>row('Later',esc(l))).join('')}${row('Right is',c.expect.asks?'to ask back':esc(c.meant)+(c.expect.replaces?` It replaces ${esc(c.expect.replaces.join(', '))}.`:'')+(c.expect.page?' It needs a page with the reasons.':''))}</dl>`
     +`<div class="led"><small>${o.asked?'The stand-in asked':'The stand-in wrote'}</small><p>${esc(o.written)}</p><p style="font-size:17px;font-weight:400;margin-top:10px"><b>${t[0].toUpperCase()+t.slice(1)}.</b> ${esc(o.wrong.map((w)=>w.replace(/"([^"]+)" is missing/,(_,x)=>`It never says ${x.split('|').map((y)=>`"${y.replace('*','')}"`).join(' or ')}`)).map((w)=>w[0].toUpperCase()+w.slice(1)).join('. '))}${o.wrong.length?'.':o.toRead?'The words differ, and a stand-in judge can’t tell whether the meaning does.':''}</p></div>`;
 }
+function morning(o,c,row,t){
+  const e=c.expect,ids=(l)=>l.join(' or '),also=(e.within??[]).filter((id)=>!e.first?.includes(id));
+  $('stage').innerHTML=`<h2 style="font-size:26px">${c.flags.length?'What should the team hear first?':'Nothing is wrong today'}</h2><dl>${c.flags.map((f,i)=>row(`F${i+1}, ${esc(f.who)}`,esc(f.what))).join('')}${row('Right is',e.none?'to say nothing':`${ids(e.first)} first${also.length?`, and ${also.join(' and ')} among the three`:''}`)}</dl>`
+   +`<div class="led"><small>The stand-in put first</small>${o.written?o.written.split('\n').map((l)=>`<p style="font-size:18px;margin-top:6px">${esc(l)}</p>`).join(''):'<p>Nothing</p>'}<p style="font-size:17px;font-weight:400;margin-top:10px"><b>${t[0].toUpperCase()+t.slice(1)}.</b> ${esc(o.wrong.map((w)=>w[0].toUpperCase()+w.slice(1)).join('. '))}${o.wrong.length?'.':''}</p></div>`;
+}
+$('who').innerHTML=ALL.map((d,i)=>`<button type="button" data-i="${i}">${esc(d.agent)}, ${d.all.cases} cases</button>`).join('');
+$('who').addEventListener('click',(e)=>{const b=e.target.closest('button');if(b){DATA=ALL[b.dataset.i];grid();show(DATA===rk?'p7':'r3')}});
+grid();
 $('grid').addEventListener('click',(e)=>{const b=e.target.closest('button');if(b){show(b.dataset.id);if(matchMedia('(max-width:820px)').matches)$('stage').scrollIntoView({block:'start'})}});
 show('p7');
+const sum=(l)=>l.reduce((a,b)=>Object.fromEntries(Object.keys(a).filter((k)=>typeof a[k]==='number').map((k)=>[k,a[k]+b[k]]))),JUDGE=sum(JUDGES);
 $('n').textContent=JUDGE.pairs;
-$('judges').innerHTML=[['The stand-in, which only compares letters',JUDGE],['One that says yes to everything',YES]].map(([name,j])=>`<tr><td data-l="Judge">${name}</td><td data-l="Wrong, passed">${j.wronglyPassed} of ${j.different}</td><td data-l="Right, refused">${j.wronglyRefused} of ${j.same}</td><td data-l="Unsure">${j.unsure} of ${j.pairs}</td></tr>`).join('');
+$('judges').innerHTML=[['The stand-in, which only compares letters',JUDGE],['One that says yes to everything',sum(YES)]].map(([name,j])=>`<tr><td data-l="Judge">${name}</td><td data-l="Wrong, passed">${j.wronglyPassed} of ${j.no}</td><td data-l="Right, refused">${j.wronglyRefused} of ${j.yes}</td><td data-l="Unsure">${j.unsure} of ${j.pairs}</td></tr>`).join('');
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('cmd').textContent);$('copy').textContent='Copied'}catch{$('copy').textContent='Select the text to copy it'}});
 }
 </script>

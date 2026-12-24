@@ -66,5 +66,6 @@ function fill(name,...values) {
 fill('how-it-works',['/*RUN*/[]',JSON.parse(node('demo.ts','--json'))],['/*LIMITS*/{}',JSON.parse(read('../coordinator/team.example.json')).limits]);
 fill('records',['/*ANSWERS*/{}',JSON.parse(node('practice-answers.ts','--json'))]);
 const yes=fileURLToPath(new URL('../coordinator/evals/judge-yes.mjs',here));
-fill('evals',['/*EVALS*/{}',JSON.parse(node('evals.ts','--json'))],['/*JUDGE*/{}',JSON.parse(node('evals.ts','--check-judge','--json'))],['/*YES*/{}',JSON.parse(node('evals.ts','--check-judge','--judge',yes,'--json'))]);
+const both=(...args)=>['record-keeper','reporter'].map((a)=>JSON.parse(node('evals.ts','--agent',a,'--json',...args)));
+fill('evals',['/*EVALS*/[]',both()],['/*JUDGE*/[]',both('--check-judge')],['/*YES*/[]',both('--check-judge','--judge',yes)]);
 node('practice-morning.ts',fileURLToPath(new URL('morning.html',here)));

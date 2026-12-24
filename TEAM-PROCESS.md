@@ -1,6 +1,6 @@
 # How a small team works together, with AI agents helping
 
-**Version:** 7 · 24 Dec 2026 · **For:** any team of about 2 to 8 people sharing one repository
+**Version:** 8 · 24 Dec 2026 · **For:** any team of about 2 to 8 people sharing one repository
 **Status:** taken from a real project with a small team. Marks: **[decided]** the process owner has said yes · **[agreed, being built]** the process owner has said yes, and the tool for it isn't in use yet · **[in use]** working that way now, not separately decided · **[proposed]** not agreed or not built yet
 **One copy:** this file. Change it here, and add a line to the change log at the end.
 
@@ -35,6 +35,7 @@ One person may hold several roles. No role is held by two people.
 | Plan, milestones, journeys | The plan documents, in the repo |
 | Questions | GitHub issues labelled `question` |
 | Decisions | The decision log, with a page (ADR) for the big ones |
+| Allowed technology | One short list in the repo, with a link to the decision behind each item **[proposed]** |
 | How we work | The process document |
 | Today's picture | The morning page, rebuilt from all of the above; it holds nothing of its own |
 
@@ -64,6 +65,22 @@ Each module goes through these in order. It moves on when the people named have 
 If a later stage shows an earlier one is wrong, change the earlier document first. Spikes may start early, on branches that are never merged.
 
 **Specification before code.** **[agreed, being built]** A building task waits until its module's specification is agreed. Code written before that is flagged. People agree each stage; an agent never does. The reason: tasks can have dates and look on track while nobody has agreed what is being built.
+
+**Choosing the tech stack.** **[proposed]** The stack is the languages, frameworks, databases and services the product is built on.
+
+- **A new product:** choose it once, after the brief and journeys are agreed and before the interface draft. By then the team knows what the product must do, and nothing depends on the stack yet.
+- **An existing product:** the stack is already there. Write it down before the first task.
+- **During the work:** it changes only through a question and a new decision, never quietly inside a task.
+
+How it is chosen:
+
+1. **Needs first.** The lead writes down what matters before anybody names a product: cost, the team's skills, speed, privacy, and how hard it is to leave.
+2. **Options.** Two or three, including the most boring one that would work.
+3. **Attack.** An adversary, a person or an AI, tries to break the favourite. Every objection needs proof: a source, a price or a small test. It gets one round and no vote.
+4. **Try it.** The riskiest claim gets a trial of a day at most, on a branch that is never merged.
+5. **Decide.** The lead chooses, and the sponsor as well if it costs money. The decision gets its own page, which also says what would change our mind.
+
+Skip this for small choices that are easy to undo.
 
 ## 4. Branches, pull requests and the evening merge [in use]
 
@@ -101,6 +118,7 @@ Questions for the sponsor go to the lead, who posts the sponsor's words with the
 | Inside your own module | You; note it in the pull request |
 | An interface | The owners on both sides |
 | Design, protected files, checks | Lead |
+| The tech stack | Lead, and the sponsor as well if it costs money **[proposed]** |
 | Merge order, taking something out | Integrator |
 | Scope, money, limits, anything live | Sponsor |
 
@@ -173,3 +191,4 @@ Questions for the sponsor go to the lead, who posts the sponsor's words with the
 | 5 | 24 Dec 2026 | Correction: earlier versions said the nightly check already joins everyone's branches. It only tests the team branch; joining them is designed, not built | A fact corrected, not a decision |
 | 6 | 24 Dec 2026 | One queue for each person, one shared prompt, specification before code, and answers without a keyword | Process owner; being built, not in use yet |
 | 7 | 24 Dec 2026 | One knowledge base with a small search, scheduled agents in the cloud, an Agents tab, and old words cleaned out of the rules. Also habits already in use: search first, clashing branches, saying what was skipped, clean-ups on their own, and no claims about unfinished checks | Process owner decided the first four; the rest is in use, not separately decided |
+| 8 | 24 Dec 2026 | When and how the tech stack is chosen, with an adversary who attacks the favourite before the decision | Process owner asked for it, with an adversary; the steps are proposed |

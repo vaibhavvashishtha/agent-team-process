@@ -16,7 +16,7 @@ npm install
 npm run demo      # one made-up idea, from start to finish
 npm run answers   # ten awkward answers, from the question to the decision log
 npm run morning   # a made-up difficult morning, as a page
-npm run evals     # thirty more answers, and a score
+npm run evals     # thirty more answers, and a score (add -- --agent reporter for the Reporter)
 npm test          # every no, return, question, time-out, limit, stop and crash
 npm run check     # types
 node src/cli.ts   # the list of commands
@@ -114,8 +114,9 @@ These files are in `.state/`, which is not saved in git.
 | `src/standins.ts` | Stand-in agents, and ways to make them misbehave |
 | `src/demo.ts`, `src/practice-*.ts` | The three practice runs |
 | `practice/answers.json` | Ten awkward answers that every Record keeper has to get right |
-| `src/evals.ts` | Runs the evals, asks the judge, compares two runs, takes new cases from an attacker |
-| `evals/` | Thirty cases, twenty marked pairs to test a judge with, and an empty judge to copy |
+| `src/evals.ts`, `src/exam.ts` | Runs the evals of any agent, asks the judge, compares two runs, takes new cases from an attacker |
+| `src/eval-record-keeper.ts`, `src/eval-reporter.ts` | What is right for that agent |
+| `evals/` | Thirty cases for the Record keeper, twenty for the Reporter, marked pairs to test a judge with, and an empty judge to copy |
 | `agents/` | One page for each agent we have described: its job, its limits, and instructions for a model |
 | `team.example.json` | Made-up people and the proposed limits. Copy it to `team.json` for a real team |
 
@@ -166,34 +167,38 @@ flowchart LR
 
 ## Find out whether an agent is any good
 
-`npm run answers` shows that ten answers travel the whole way into the log. The evals ask something else: how good is the Record
-keeper's judgement, and did your last change make it better or worse? [See a recorded run](https://vaibhavvashishtha.github.io/agent-team-process/page/evals.html).
+`npm run answers` shows that ten answers travel the whole way into the log. The evals ask something else: how good is an
+agent's judgement, and did your last change make it better or worse? [See a recorded run](https://vaibhavvashishtha.github.io/agent-team-process/page/evals.html).
 
 ```mermaid
 flowchart LR
-  case[A case] --> keeper[Record keeper] --> code{Plain code: words, numbers, orders} -->|nothing wrong| judge{Judge: same meaning?} -->|unsure| person[A person reads it]
+  case[A case] --> agent[Agent] --> code{Plain code: words, numbers, order} -->|nothing wrong| judge{Judge: right meaning?} -->|unsure| person[A person reads it]
   code -->|wrong| no[Counts as wrong]
-  judge -->|different| no
-  judge -->|same| yes[Counts as right]
+  judge -->|no| no
+  judge -->|yes| yes[Counts as right]
 ```
 
 ```bash
-npm run evals                               # free, with stand-ins
+npm run evals                               # the Record keeper; free, with stand-ins
+npm run evals -- --agent reporter           # the Reporter; add this to any line below
 npm run evals -- --save before.json         # keep a run, then change agents/record-keeper.md
 npm run evals -- --against before.json      # what got better, and what got worse
 npm run evals -- --claude --judge judge.ts  # real models: this costs money, and stops at about $2
 ```
 
-- **Twenty cases are for practice, ten stay unseen.** Reports only count the unseen ones. If you study one to improve the
+- **What is right:** the Record keeper has to write what was meant, or ask back. The Reporter has to put the problem that holds up the
+  most work first, leave out nothing important, and add no cause, blame or advice.
+- **Most cases are for practice, a third stay unseen.** Reports only count the unseen ones. If you study one to improve the
   instructions, move it to the practice cases and write a new one. Nothing can stop you from opening the file: this is an agreement.
 - **"Right" can still need reading.** The report says how many results the judge was unsure about. With the stand-in judge, that is
   every result in other words than expected.
-- **Thirty is few.** One case more or less is often luck. Run it again before you believe a small change.
-- **First run with the real Claude:** on 24 December 2026 Claude Opus 5.6 got all thirty right, for $0.24 and without a judge. The
+- **Thirty and twenty are few.** One case more or less is often luck. Run it again before you believe a small change.
+- **First run with the real Claude:** on 24 December 2026 Claude Opus 5.6 got all thirty of the Record keeper right, for $0.24 and without a judge. The
   stand-in gets 12. Thirteen results were in other words than expected and had to be read. Another Claude model wrote the cases and
   read those, so have a person or another company's model look too.
 - **These cases are now too easy for that model.** They still show when a change makes it worse, but no longer when one makes it
   better. Add harder ones, from an attacker or from real answers.
+- **The Reporter's cases haven't been tried on a real model yet.** They hold only the problems, not the rest of a real page.
 
 **A judge or an attacker from any company** is one file with one function. Copy `evals/judge-yes.mjs`, call your model in it, and
 report the cost. No company is built in. What a judge reads can hold hidden orders too, so give it no tools. Send it made-up cases only,

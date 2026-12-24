@@ -1,6 +1,6 @@
 # An agent team for the whole development process
 
-**Version:** 10 · 24 Dec 2026 · **Status:** a plan, all **[proposed]** unless marked. The coordinator is built, and so are the Record keeper and the Reporter, all with stand-ins instead of an AI. Those two can also run on Claude. Both have passed a small practice there, on made-up examples
+**Version:** 12 · 24 Dec 2026 · **Status:** a plan, all **[proposed]** unless marked. The coordinator is built, and so are the Record keeper and the Reporter, all with stand-ins instead of an AI. Those two can also run on Claude. Both have passed a small practice there, on made-up examples
 **Read with:** [TEAM-PROCESS.md](TEAM-PROCESS.md), which it automates and does not replace
 
 ## 1. The plan in short
@@ -55,6 +55,8 @@
 | **Releaser** | Work is merged and a release is asked for | Release history, health of the live system | Release notes and deploy steps | Any check after a deploy fails |
 | **Record keeper** | A question, answer or merge happens | Issues, decisions, board | Draft changes to documents | An answer is unclear, or disagrees with an earlier decision |
 | **Reporter** | Every morning | All of the above | The morning page | It can't read a source. It says so and never shows a gap as "nothing to report" |
+
+**Choosing the tech stack** happens once for a new product, between "Build it?" and the interface draft. The steps are in the [team process](TEAM-PROCESS.md), section 3. The Planner suggests the options, and the Reviewer plays the adversary, so there is no ninth agent. The adversary should run on another company's model if possible, because models from one company tend to share favourites. A person decides. Not built: the coordinator has no such step yet, and nothing checks a change against the list of allowed technology.
 
 **One person owns all the agents.** **[decided]** in the team process. That person has a deputy who can stop them.
 
@@ -141,7 +143,7 @@ Each step starts when the one before has met its "done when".
 
 Write down the same numbers for two weeks of normal work first, or there is nothing to compare with.
 
-**Before a change goes live, evals show whether it helps.** An eval is a set of awkward cases with a known right answer. Built for the Record keeper; every agent should have one before it moves up a level. [An illustrated page](page/evals.html) shows a run.
+**Before a change goes live, evals show whether it helps.** An eval is a set of awkward cases with a known right answer. Built for the Record keeper and the Reporter; every agent should have one before it moves up a level. [An illustrated page](page/evals.html) shows a run.
 
 - **Some cases stay unseen.** Instructions are improved on the practice cases only. The unseen ones show whether that helps anywhere else.
 - **Plain code checks first,** then a judge compares the meaning, and a person reads what the judge is unsure about.
@@ -186,3 +188,5 @@ Write down the same numbers for two weeks of normal work first, or there is noth
 | 8 | 24 Dec 2026 | Agents that run at a set time run in the cloud, with the laptop version as a backup for the first two good mornings |
 | 9 | 24 Dec 2026 | Evals for the Record keeper: thirty made-up cases, ten of them unseen, with a judge and an attacker that can be any company's model. Tried with stand-ins only. The Record keeper now sees current decisions, not replaced ones |
 | 10 | 24 Dec 2026 | The Record keeper got all thirty cases right with the real Claude, in one run of $0.24. No judge from another company yet: a Claude model wrote the cases and compared the meaning. Next: harder cases, and ten real answers |
+| 11 | 24 Dec 2026 | Evals for the Reporter: twenty made-up mornings, seven of them unseen. They check what it puts first, what it leaves out and what it adds. Tried with a stand-in only |
+| 12 | 24 Dec 2026 | Who does what when the tech stack is chosen, with the Reviewer as the adversary. A plan, not built |

@@ -17,7 +17,7 @@ It is a reference: read it, run it, and copy what is useful to you. All names an
 | Coordinator: order of steps, approvals, money limits, stop switch, diary | Works |
 | Decision log and morning page | Work |
 | Record keeper and Reporter | Work as free stand-ins. Can run on Claude with your own key. The Record keeper got ten of ten made-up answers right with the real Claude, twice. The Reporter wrote a correct summary of a made-up morning, twice |
-| Evals: thirty awkward answers that show how good a Record keeper is | Work, with free stand-ins or on Claude. The real Claude got 30 of 30 in one run, so harder cases come next |
+| Evals: awkward cases that show how good the Record keeper (30) and the Reporter (20) are | Work, with free stand-ins or on Claude. As Record keeper the real Claude got 30 of 30 in one run, so harder cases come next. The Reporter's cases haven't been tried on a real model yet |
 | Planner, Tester, Builder, Reviewer, Releaser | Stand-ins only |
 | Merger, and the connection to GitHub | Not built, so nothing real is built, merged or deployed |
 

@@ -97,18 +97,24 @@ export class Coordinator implements Services {
   /** Makes the morning page. It comes out even when the Reporter fails, is stopped or has no money left. */
   async morning(now = Date.now()): Promise<{html: string; facts: Facts; missing: string}> {
     return this.store.alone(async () => {
-      const facts = gather(this, now), key = `page-${facts.date}-${this.all().filter((i) => i.data.facts).length + 1}`;
+      const facts = gather(this, now);
       this.records.board(this.boardRows());
-      await this.orch.addItem(await this.orch.startRun(key, {page: facts.date}), key, {title: `Morning page for ${facts.date}`, facts});
-      let why = this.store.isStopped() ? 'the stop switch is on' : '';
-      for (let i = 0; i < 2 && !why; i++) {
-        why = this.heldUp(this.find(key));
-        if (!why) await this.orch.advance(this.find(key).id);
-      }
-      const {data, state} = this.find(key), summary = (data.summary as Summary | undefined) ?? null;
-      const missing = summary ? '' : why || (state === 'reported' ? 'the Reporter did not hand over a correct one' : 'the Reporter was stopped');
+      const {summary, missing} = await this.report(facts);
       return {html: draw(facts, summary, missing), facts, missing};
     });
+  }
+  /** Only the Reporter's part, for facts that are there already. */
+  async sumUp(facts: Facts) {return this.store.alone(() => this.report(facts));}
+  private async report(facts: Facts): Promise<{summary: Summary | null; missing: string}> {
+    const key = `page-${facts.date}-${this.all().filter((i) => i.data.facts).length + 1}`;
+    await this.orch.addItem(await this.orch.startRun(key, {page: facts.date}), key, {title: `Morning page for ${facts.date}`, facts});
+    let why = this.store.isStopped() ? 'the stop switch is on' : '';
+    for (let i = 0; i < 2 && !why; i++) {
+      why = this.heldUp(this.find(key));
+      if (!why) await this.orch.advance(this.find(key).id);
+    }
+    const {data, state} = this.find(key), summary = (data.summary as Summary | undefined) ?? null;
+    return {summary, missing: summary ? '' : why || (state === 'reported' ? 'the Reporter did not hand over a correct one' : 'the Reporter was stopped')};
   }
   all(): Item[] {return [...this.store.itemsById.values()];}
   find(key: string): Item {
