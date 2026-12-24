@@ -100,3 +100,9 @@ export async function chooseAgents(team: Pick<Team, 'claude' | 'model'>, options
   for (const n of names) agents[n] = agentFor(n, client, model, sdk);
   return agents;
 }
+
+/** The model after "--claude" on the command line, the usual one when none is named, or nothing without "--claude". */
+export function askedFor(argv: string[]): string | undefined {
+  const at = argv.indexOf('--claude'), next = argv[at + 1];
+  return at < 0 ? undefined : next?.startsWith('claude-') ? next : MODEL;
+}

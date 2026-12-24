@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {test} from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {chooseAgents, costOf, instructions} from '../src/claude.ts';
+import {askedFor, chooseAgents, costOf, instructions} from '../src/claude.ts';
 import {Coordinator} from '../src/coordinator.ts';
 import {practise} from '../src/practice-answers.ts';
 import {FileStore} from '../src/store.ts';
@@ -117,4 +117,9 @@ test('the ten answers can be practised with a real agent, and a person compares 
   const failed = await practise((await set([{status: 401}])).agents, undefined, false); assert.match(failed.results[0].wrong[0], /Check the key/);
   const {results, c} = await practise((await set([record()])).agents, undefined, false);
   assert.ok(results.some((r) => !r.wrong.length && r.saved!.decision !== r.meant)); assert.ok(results.some((r) => r.wrong.length)); assert.equal(c.team.limits.day, 3);
+});
+
+test('a practice run uses Claude only when somebody asks for it', () => {
+  assert.equal(askedFor(['node', 'x.ts', '--json']), undefined); assert.equal(askedFor(['node', 'x.ts', '--claude', '--json']), 'claude-opus-5-6');
+  assert.equal(askedFor(['node', 'x.ts', '--claude', 'claude-sonnet-5-6', 'page.html']), 'claude-sonnet-5-6');
 });

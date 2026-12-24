@@ -35,6 +35,12 @@ export function gather(c: Coordinator, now = Date.now()): Facts {
   const flag = (who: string, what: string) => flags.push({id: 'F' + (flags.length + 1), who, what});
   const hours = (at: string) => Math.floor((now - Date.parse(at)) / HOUR), items = c.all().filter((i) => !i.data.facts);
   const asked = items.filter((i) => i.data.asked), open = asked.filter((i) => !['recorded', 'stopped'].includes(i.state));
+  const over = (i: {state: string}) => ['merged', 'stopped'].includes(i.state), holdsUp = (keys: string[]) => keys.length ? `. It holds up ${keys.join(', ')}` : '';
+  /** The tasks of the same idea that cannot start before this one is merged. */
+  const after = (key: string) => {
+    const i = c.find(key), t = i.data.task as Task | undefined;
+    return holdsUp(t ? items.filter((o) => o.runId === i.runId && (o.data.task as Task | undefined)?.dependsOn.includes(t.id)).map((o) => o.key) : []);
+  };
   if (c.store.isStopped()) flag(roles.agentsOwner, 'The stop switch is on, so no agent works');
 
   const needs = c.waiting().map(({item, missing, label}) => {
@@ -44,16 +50,16 @@ export function gather(c: Coordinator, now = Date.now()): Facts {
   });
   for (const n of needs) {
     const state = c.find(n.key).state, who = n.who.length === 1 ? n.who[0] : roles.integrator;
-    if (state.endsWith('.help')) flag(who, `"${n.title}" (${n.key}) is stuck and needs a person`);
-    else if (state !== 'to_answer' && state !== 'check_words' && n.hours >= (state === 'merge_it' ? 4 : 24)) flag(who, `"${n.title}" (${n.key}) has waited ${n.hours} hours for an answer to "${n.label}"`);
+    if (state.endsWith('.help')) flag(who, `"${n.title}" (${n.key}) is stuck and needs a person${after(n.key)}`);
+    else if (state !== 'to_answer' && state !== 'check_words' && n.hours >= (state === 'merge_it' ? 4 : 24)) flag(who, `"${n.title}" (${n.key}) has waited ${n.hours} hours for an answer to "${n.label}"${after(n.key)}`);
   }
   const tasks = items.filter((i) => i.data.task).map((i) => {
-    const t = i.data.task as Task, over = ['merged', 'stopped'].includes(i.state), late = !over && t.due < today, at = TASK_STEPS.indexOf(i.state.split('.')[0].replace('fix', 'build'));
-    if (late) flag(t.owner, `"${t.title}" (${i.key}) was due on ${when(t.due)}`);
-    return {key: i.key, title: t.title, owner: t.owner, due: t.due, state: plain(i.state), late, waits: over ? '' : c.heldUp(i), done: i.state === 'stopped' ? 0 : Math.max(0, at) / (TASK_STEPS.length - 1)};
+    const t = i.data.task as Task, late = !over(i) && t.due < today, at = TASK_STEPS.indexOf(i.state.split('.')[0].replace('fix', 'build'));
+    if (late) flag(t.owner, `"${t.title}" (${i.key}) was due on ${when(t.due)}${after(i.key)}`);
+    return {key: i.key, title: t.title, owner: t.owner, due: t.due, state: plain(i.state), late, waits: over(i) ? '' : c.heldUp(i), done: i.state === 'stopped' ? 0 : Math.max(0, at) / (TASK_STEPS.length - 1)};
   });
   for (const i of open) {
-    const a = i.data.asked as Asked, holds = a.holdsUp.length ? `. It holds up ${a.holdsUp.join(', ')}` : '', said = (i.data.answer as {at: string} | undefined)?.at;
+    const a = i.data.asked as Asked, holds = holdsUp(a.holdsUp), said = (i.data.answer as {at: string} | undefined)?.at;
     if (!said && a.due < today) flag(a.for, `"${a.text}" (${i.key}) should have been answered by ${when(a.due)}${holds}`);
     if (said && hours(said) >= 24) flag(a.for, `"${a.text}" (${i.key}) was answered ${hours(said)} hours ago and is not written down${holds}`);
   }

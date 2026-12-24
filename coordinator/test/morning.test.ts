@@ -47,6 +47,21 @@ test('stuck work is for its owner, not for whoever could also help', async () =>
   assert.deepEqual(facts.flags.map((f) => f.who), ['Bo']); assert.match(facts.flags[0].what, /stuck/);
 });
 
+test('a stuck, waiting or late task says which tasks it holds up, in the same idea only', async () => {
+  const task = (id: string, dependsOn: string[] = []) => ({id, title: id, module: 'reminders', owner: 'Bo', due: day(Date.now()), days: 1, doneWhen: 'It works', dependsOn});
+  const {c} = set({tasks: [() => ({tasks: [task('T1'), task('T2', ['T1']), task('T3', ['T1']), task('T4', ['T2'])]}), () => ({tasks: [task('T1')]})], tests: [crash, crash]});
+  for (const idea of ['idea-1', 'idea-2']) {
+    await c.addIdea('Remind people'); await c.work(); await c.decide(idea, 'Sam', 'yes'); await c.work();
+    for (const by of ['Bo', 'Lena', 'Asha']) await c.decide(idea, by, 'yes').catch(() => {});
+    await c.work();
+  }
+  const all = (await c.morning(Date.now() + 30 * HOUR)).facts.flags.map((f) => f.what);
+  const of = (key: string, what: RegExp) => all.find((w) => w.includes(`(${key})`) && what.test(w))!;
+  for (const what of [/stuck/, /was due/]) assert.match(of('idea-1/T1', what), /\. It holds up idea-1\/T2, idea-1\/T3$/);
+  assert.match(of('idea-1/T2', /was due/), /holds up idea-1\/T4$/); assert.ok(!of('idea-1/T4', /was due/).includes('holds up'));
+  for (const what of [/waited/, /was due/]) assert.ok(!of('idea-2/T1', what).includes('holds up'), 'the other idea has a T1 too');
+});
+
 test('when nothing is wrong the page says so', async () => {
   const {c} = set(), {html, facts} = await c.morning();
   assert.equal(facts.flags.length, 0); assert.match(html, /Nothing needs attention/);

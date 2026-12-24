@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {Coordinator, type Agents} from './coordinator.ts';
-import {chooseAgents, MODEL} from './claude.ts';
+import {askedFor, chooseAgents} from './claude.ts';
 import type {WriteUp} from './records.ts';
 import {standIns} from './standins.ts';
 import {FileStore} from './store.ts';
@@ -51,7 +51,7 @@ export async function practise(agents: Agents = standIns(), folder = mkdtempSync
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const at = process.argv.indexOf('--claude'), real = at > 0, model = process.argv[at + 1] ?? MODEL;
+  const model = askedFor(process.argv), real = !!model;
   const {results, c} = await practise(real ? await chooseAgents({claude: ['Record keeper'], model}) : standIns(), undefined, !real);
   if (process.argv.includes('--json')) console.log(JSON.stringify({results, log: c.records.decisions()}));
   else {

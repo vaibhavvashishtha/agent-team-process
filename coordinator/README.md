@@ -123,18 +123,22 @@ limits for a day and a trial, time limits, saved state, and a stop switch that f
 
 **This costs money.** On 24 December 2026 the Record keeper was tried with the real Claude Opus 5.6 on the ten made-up answers. It
 got all ten right, twice, for about $0.11 a run. That is a small test on made-up answers, and Claude can word things differently
-each time. The Reporter has only been tested against a made-up Claude. So try the ten yourself first:
+each time. So try the ten yourself first:
 
 ```bash
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
 npm run answers -- --claude
+npm run morning -- --claude   # the Reporter, on a made-up difficult morning
 ```
 
 It prints what each decision should mean next to what Claude wrote, and what it cost. Code checks the names, the numbers and the
 order of things; whether the words mean the same is for you to read. It stops at about $3; the last call can take it
 slightly over.
 
-If you are happy with it, copy `team.example.json` to `team.json`, put in your own team, and add:
+The Reporter summed up its made-up morning correctly in two runs on the same day, for about $0.02 or less each. It stops at about
+$1. Whether it puts the right things first is for your team to judge.
+
+If you are happy with both, copy `team.example.json` to `team.json`, put in your own team, and add:
 
 ```json
 "claude": ["Record keeper", "Reporter"]
@@ -180,7 +184,7 @@ Start with `practise(agents)` from `src/practice-answers.ts`. Each step's form i
 
 ## Not here yet
 
-- **Proof with a real AI.** The Record keeper has passed on made-up answers only, and the Reporter hasn't run on the real Claude.
+- **Proof with a real AI.** The Record keeper has passed on made-up answers only, and the Reporter on one made-up morning.
   The other agents are stand-ins, so nothing is really built, tested or released.
 - **GitHub.** A name given with `--by` is taken on trust until then, so don't use this for real approvals.
 - **More than one computer, or two steps at once.** State is in one folder, and steps run one after another.
