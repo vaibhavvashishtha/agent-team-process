@@ -16,7 +16,7 @@ It is a reference: read it, run it, and copy what is useful to you. All names an
 |---|---|
 | Coordinator: order of steps, approvals, money limits, stop switch, diary | Works |
 | Decision log and morning page | Work |
-| Record keeper and Reporter | Work as free stand-ins. Can run on Claude with your own key: tested against a made-up Claude, not yet with the real one |
+| Record keeper and Reporter | Work as free stand-ins. Can run on Claude with your own key. The Record keeper got ten of ten made-up answers right with the real Claude, twice; the Reporter hasn't been tried with it |
 | Planner, Tester, Builder, Reviewer, Releaser | Stand-ins only |
 | Merger, and the connection to GitHub | Not built, so nothing real is built, merged or deployed |
 

@@ -121,8 +121,9 @@ limits for a day and a trial, time limits, saved state, and a stop switch that f
 
 ## Let Claude do two of the jobs
 
-**This costs money, and nobody has tried it with the real Claude yet.** It is tested against a made-up one. So try it on the ten
-made-up answers first:
+**This costs money.** On 24 December 2026 the Record keeper was tried with the real Claude Opus 5.6 on the ten made-up answers. It
+got all ten right, twice, for about $0.11 a run. That is a small test on made-up answers, and Claude can word things differently
+each time. The Reporter has only been tested against a made-up Claude. So try the ten yourself first:
 
 ```bash
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
@@ -179,8 +180,8 @@ Start with `practise(agents)` from `src/practice-answers.ts`. Each step's form i
 
 ## Not here yet
 
-- **Proof with a real AI.** The Record keeper and the Reporter can run on Claude, but nobody has done it yet. The other agents are
-  stand-ins, so nothing is really built, tested or released.
+- **Proof with a real AI.** The Record keeper has passed on made-up answers only, and the Reporter hasn't run on the real Claude.
+  The other agents are stand-ins, so nothing is really built, tested or released.
 - **GitHub.** A name given with `--by` is taken on trust until then, so don't use this for real approvals.
 - **More than one computer, or two steps at once.** State is in one folder, and steps run one after another.
 - **The Merger**, and every check of branches and pull requests. The morning page says that these were not checked.

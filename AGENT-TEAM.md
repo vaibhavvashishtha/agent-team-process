@@ -1,6 +1,6 @@
 # An agent team for the whole development process
 
-**Version:** 5 · 24 Dec 2026 · **Status:** a plan, all **[proposed]** unless marked. The coordinator is built, and so are the Record keeper and the Reporter, all with stand-ins instead of an AI. Those two can also run on Claude, but nobody has tried that with the real one yet
+**Version:** 6 · 24 Dec 2026 · **Status:** a plan, all **[proposed]** unless marked. The coordinator is built, and so are the Record keeper and the Reporter, all with stand-ins instead of an AI. Those two can also run on Claude. The Record keeper has passed its practice there; the Reporter hasn't been tried
 **Read with:** [TEAM-PROCESS.md](TEAM-PROCESS.md), which it automates and does not replace
 
 ## 1. The plan in short
@@ -121,7 +121,7 @@ Each step starts when the one before has met its "done when".
 | Step | What we build | Done when |
 |---|---|---|
 | **0. Ground** (built 23 Dec 2026) | Coordinator with stand-in agents, limits, stop switch, and a small practice project | A made-up idea goes from start to finish, every "no" and time-out included, without any AI or cost |
-| **1. Record keeper and Reporter** (built, and can run on Claude since 24 Dec 2026; not proved yet) | From an answer to the decision log, and the morning page. The nightly check of branches waits for the GitHub connection | Ten real answers are written down correctly |
+| **1. Record keeper and Reporter** (built, and can run on Claude since 24 Dec 2026; the Record keeper passed its practice with the real Claude; real answers are still to come) | From an answer to the decision log, and the morning page. The nightly check of branches waits for the GitHub connection | Ten real answers are written down correctly |
 | **2. Reviewer and Tester** | Both, on work people wrote | They catch every planted bug, and 7 in 10 findings are worth fixing |
 | **3. Planner** | The five planning activities | Three ideas get through both approvals with small changes |
 | **4. Builder** | Small tasks in one module | Ten tasks merged, none taken out later |
@@ -173,3 +173,4 @@ Write down the same numbers for two weeks of normal work first, or there is noth
 | 3 | 23 Dec 2026 | Record keeper and Reporter built with stand-ins: ten made-up answers right. Ten real answers still to do |
 | 4 | 24 Dec 2026 | Correction: no project joins every branch at night yet. One checks only its team branch |
 | 5 | 24 Dec 2026 | The Record keeper and the Reporter can run on Claude, tested against a made-up one. Next: the ten made-up answers with the real one, then ten real answers |
+| 6 | 24 Dec 2026 | The Record keeper wrote all ten made-up answers down correctly with the real Claude, in two runs of about $0.11 each. One instruction was made clearer in between: leave out who said it, when and how. Next: ten real answers, and the Reporter |
