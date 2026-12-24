@@ -1,6 +1,6 @@
 # An agent team for the whole development process
 
-**Version:** 7 · 24 Dec 2026 · **Status:** a plan, all **[proposed]** unless marked. The coordinator is built, and so are the Record keeper and the Reporter, all with stand-ins instead of an AI. Those two can also run on Claude. Both have passed a small practice there, on made-up examples
+**Version:** 8 · 24 Dec 2026 · **Status:** a plan, all **[proposed]** unless marked. The coordinator is built, and so are the Record keeper and the Reporter, all with stand-ins instead of an AI. Those two can also run on Claude. Both have passed a small practice there, on made-up examples
 **Read with:** [TEAM-PROCESS.md](TEAM-PROCESS.md), which it automates and does not replace
 
 ## 1. The plan in short
@@ -98,9 +98,9 @@ One crossed limit puts an agent back to **Watch**. Merging and deploying are nev
 
 | Option | Good | Not good | Use |
 |---|---|---|---|
-| **GitHub Actions** | Reacts to issues and pull requests; the whole team sees each run; separate rights for each job | Needs its own Claude key and careful set-up | **Main choice** |
-| Claude cloud scheduled tasks | Quick to set up; no computer to keep on | Preview feature; belongs to one person's account and acts under their name | Trying out an agent |
-| Claude desktop scheduled tasks | Works today, with a browser | Stops when the laptop sleeps | The nightly check and morning page, until they move |
+| **GitHub Actions** | Reacts to issues and pull requests; the whole team sees each run; separate rights for each job | Needs its own Claude key and careful set-up | **Main choice** for agents that react to issues and pull requests |
+| Claude cloud scheduled tasks | Quick to set up; no computer to keep on | Preview feature; belongs to one person's account and acts under their name | Agents that run at a set time, such as the nightly check and the morning page. That these run in the cloud is **[decided]** |
+| Claude desktop scheduled tasks | Works today, with a browser | Stops when the laptop sleeps | Backup only, until the cloud version has worked two mornings in a row. Then it is switched off **[decided]** |
 | An always-on computer | Full control; can hold deploy keys | Somebody has to look after it | Deploys, later |
 | Claude agent teams, or Projects | Agents share a task list without extra code | Experimental, or beta; an AI does the coordinating | Not for this |
 
@@ -158,7 +158,7 @@ Write down the same numbers for two weeks of normal work first, or there is noth
 |---|---|---|
 | 1 | Do people keep the four decisions, with everything between them automatic? | Yes |
 | 2 | May people approve the seven stages in two bundles? | Yes: brief with journeys, then interface with specification and tasks |
-| 3 | Where does it run? | GitHub Actions, with our own coordinator |
+| 3 | Where do the agents that react to issues and pull requests run? | GitHub Actions, with our own coordinator. Agents that run at a set time are settled: in the cloud |
 | 4 | Which project comes first? | A small practice project, not a live one |
 | 5 | How is it paid for? | A separate Claude key with a $200 limit for the trial |
 | 6 | Do we pay for a GitHub plan that can block direct pushes? | Yes, before the Builder starts |
@@ -175,3 +175,4 @@ Write down the same numbers for two weeks of normal work first, or there is noth
 | 5 | 24 Dec 2026 | The Record keeper and the Reporter can run on Claude, tested against a made-up one. Next: the ten made-up answers with the real one, then ten real answers |
 | 6 | 24 Dec 2026 | The Record keeper wrote all ten made-up answers down correctly with the real Claude, in two runs of about $0.11 each. One instruction was made clearer in between: leave out who said it, when and how. Next: ten real answers, and the Reporter |
 | 7 | 24 Dec 2026 | The Reporter summed up a made-up difficult morning with the real Claude, twice, for about $0.02 or less each time. The first run showed that the page never said which tasks a stuck or late task holds up. Now it does. Next: ten real answers, then two weeks of real mornings |
+| 8 | 24 Dec 2026 | Agents that run at a set time run in the cloud, with the laptop version as a backup for the first two good mornings |
