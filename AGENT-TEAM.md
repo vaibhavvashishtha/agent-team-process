@@ -1,6 +1,6 @@
 # An agent team for the whole development process
 
-**Version:** 12 · 24 Dec 2026 · **Status:** a plan, all **[proposed]** unless marked. The coordinator is built, and so are the Record keeper and the Reporter, all with stand-ins instead of an AI. Those two can also run on Claude. Both have passed a small practice there, on made-up examples
+**Version:** 13 · 24 Dec 2026 · **Status:** a plan, all **[proposed]** unless marked. The coordinator is built, and so are the Record keeper and the Reporter, all with stand-ins instead of an AI. Those two can also run on Claude. Both have passed a small practice there, on made-up examples
 **Read with:** [TEAM-PROCESS.md](TEAM-PROCESS.md), which it automates and does not replace
 
 ## 1. The plan in short
@@ -190,3 +190,4 @@ Write down the same numbers for two weeks of normal work first, or there is noth
 | 10 | 24 Dec 2026 | The Record keeper got all thirty cases right with the real Claude, in one run of $0.24. No judge from another company yet: a Claude model wrote the cases and compared the meaning. Next: harder cases, and ten real answers |
 | 11 | 24 Dec 2026 | Evals for the Reporter: twenty made-up mornings, seven of them unseen. They check what it puts first, what it leaves out and what it adds. Tried with a stand-in only |
 | 12 | 24 Dec 2026 | Who does what when the tech stack is chosen, with the Reviewer as the adversary. A plan, not built |
+| 13 | 24 Dec 2026 | The Reporter got all its cases right with the real Claude: twenty for $0.13, then twenty-two for $0.15 after its instructions were made clearer about lateness and about what waits for what. A Claude model wrote the cases and read the sentences |

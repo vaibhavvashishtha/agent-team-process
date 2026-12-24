@@ -129,7 +129,7 @@ const report = async (id: string, agents: Agents, judge = pass) => (await runCas
 const holds = (c: MorningCase, id: string) => {const [, list] = c.flags[Number(id.slice(1)) - 1].what.split('It holds up '); return list ? list.split(', ').length : 0;};
 
 test('what counts as right for the Reporter follows from its own rule: most work held up first', () => {
-  assert.equal(mornings.practice.length, 13); assert.equal(mornings.unseen.length, 7);
+  assert.equal(mornings.practice.length, 15); assert.equal(mornings.unseen.length, 7);
   for (const c of [...mornings.practice, ...mornings.unseen]) {
     const ids = c.flags.map((_, i) => `F${i + 1}`), most = Math.max(0, ...ids.map((id) => holds(c, id))), {first = [], within = []} = c.expect;
     if (most && !c.flags[0].what.includes('stop switch')) assert.deepEqual(first, ids.filter((id) => holds(c, id) === most), c.id);
@@ -171,6 +171,6 @@ test('money, an attacker and marked pairs work for the Reporter as well', async 
 
 test('a run of one agent cannot be compared with a run of the other', () => {
   const saved = join(folder, 'reporter.json'), run = (...a: string[]) => spawnSync(process.execPath, [program, ...a], {encoding: 'utf8'});
-  assert.equal(run('--agent', 'reporter', '--save', saved).status, 0); assert.match(run('--agent', 'reporter', '--against', saved).stdout, /on 20 cases/);
+  assert.equal(run('--agent', 'reporter', '--save', saved).status, 0); assert.match(run('--agent', 'reporter', '--against', saved).stdout, /on 22 cases/);
   const r = run('--against', saved); assert.equal(r.status, 1); assert.match(r.stderr, /not a run of the Record keeper/);
 });

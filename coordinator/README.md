@@ -116,7 +116,7 @@ These files are in `.state/`, which is not saved in git.
 | `practice/answers.json` | Ten awkward answers that every Record keeper has to get right |
 | `src/evals.ts`, `src/exam.ts` | Runs the evals of any agent, asks the judge, compares two runs, takes new cases from an attacker |
 | `src/eval-record-keeper.ts`, `src/eval-reporter.ts` | What is right for that agent |
-| `evals/` | Thirty cases for the Record keeper, twenty for the Reporter, marked pairs to test a judge with, and an empty judge to copy |
+| `evals/` | Thirty cases for the Record keeper, twenty-two for the Reporter, marked pairs to test a judge with, and an empty judge to copy |
 | `agents/` | One page for each agent we have described: its job, its limits, and instructions for a model |
 | `team.example.json` | Made-up people and the proposed limits. Copy it to `team.json` for a real team |
 
@@ -192,13 +192,17 @@ npm run evals -- --claude --judge judge.ts  # real models: this costs money, and
   instructions, move it to the practice cases and write a new one. Nothing can stop you from opening the file: this is an agreement.
 - **"Right" can still need reading.** The report says how many results the judge was unsure about. With the stand-in judge, that is
   every result in other words than expected.
-- **Thirty and twenty are few.** One case more or less is often luck. Run it again before you believe a small change.
+- **Thirty and twenty-two are few.** One case more or less is often luck. Run it again before you believe a small change.
 - **First run with the real Claude:** on 24 December 2026 Claude Opus 5.6 got all thirty of the Record keeper right, for $0.24 and without a judge. The
   stand-in gets 12. Thirteen results were in other words than expected and had to be read. Another Claude model wrote the cases and
   read those, so have a person or another company's model look too.
 - **These cases are now too easy for that model.** They still show when a change makes it worse, but no longer when one makes it
   better. Add harder ones, from an attacker or from real answers.
-- **The Reporter's cases haven't been tried on a real model yet.** They hold only the problems, not the rest of a real page.
+- **First runs of the Reporter with the real Claude:** on the same day it got all twenty right, for $0.13. Reading the sentences still
+  showed two weak spots: "due by" where something was late already, and work that "waits for Asha" where it waits for Asha's task.
+  Code now checks two cases for the first. The instructions got a line for each, the two unseen cases that showed them became practice
+  cases, and two new unseen ones took their place. The second run got all twenty-two right, for $0.15, without either weak spot.
+- **The Reporter's cases are too easy as well.** They hold only the problems, not the rest of a real page.
 
 **A judge or an attacker from any company** is one file with one function. Copy `evals/judge-yes.mjs`, call your model in it, and
 report the cost. No company is built in. What a judge reads can hold hidden orders too, so give it no tools. Send it made-up cases only,
