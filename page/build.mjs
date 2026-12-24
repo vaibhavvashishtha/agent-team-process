@@ -12,7 +12,7 @@ const link=(_,text,to)=>{
   if (!href) throw Error('No place on the page for the link '+to);
   return `<a href="${href}">${text}</a>`;
 };
-const inline=(t)=>esc(t).replace(/\*\*\[(decided|in use|proposed)\]\*\*/g,(_,s)=>`<span class="tag ${s.replace(' ','')}">${s}</span>`)
+const inline=(t)=>esc(t).replace(/\*\*\[(decided|agreed, being built|in use|proposed)\]\*\*/g,(_,s)=>`<span class="tag ${s.split(',')[0].replace(' ','')}">${s}</span>`)
   .replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/\[([^\]]+)\]\(([^)]+)\)/g,link);
 const cells=(l)=>l.trim().replace(/^\||\|$/g,'').split('|').map((c)=>inline(c.trim()));
 
@@ -42,7 +42,7 @@ function page(file,id) {
   const name=(h)=>id+'-'+h.toLowerCase().replace(/\[.*?\]|\*/g,'').replace(/^\d+\. /,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   const sections=parts.map((p)=>{const [h,...body]=p.split('\n');return {h:h.trim(),body:body.join('\n').trim()};});
   // A heading may carry its status in plain brackets: "3. From idea … [decided]".
-  const head=(h)=>inline(h.replace(/ \[(decided|in use|proposed)\]$/,' **[$1]**'));
+  const head=(h)=>inline(h.replace(/ \[(decided|agreed, being built|in use|proposed)\]$/,' **[$1]**'));
   const nav=sections.map((s)=>`<a href="#${name(s.h)}">${esc(s.h.replace(/ \[.*\]$/,''))}</a>`).join('');
   return `<h2>${inline(title.replace(/^# /,''))}</h2><div class="intro">${intro.map(block).join('')}</div><nav class="scroll" aria-label="Sections of ${id}">${nav}</nav>`
     +sections.map((s)=>`<section id="${name(s.h)}"><h3>${head(s.h)}</h3><div>${s.body.split(/\n\s*\n/).map(block).join('')}</div></section>`).join('');

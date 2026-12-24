@@ -1,7 +1,7 @@
 # How a small team works together, with AI agents helping
 
-**Version:** 5 · 24 Dec 2026 · **For:** any team of about 2 to 8 people sharing one repository
-**Status:** taken from a real project with a small team. Marks: **[decided]** the process owner has said yes · **[in use]** working that way now, not separately decided · **[proposed]** not agreed or not built yet
+**Version:** 6 · 24 Dec 2026 · **For:** any team of about 2 to 8 people sharing one repository
+**Status:** taken from a real project with a small team. Marks: **[decided]** the process owner has said yes · **[agreed, being built]** the process owner has said yes, and the tool for it isn't in use yet · **[in use]** working that way now, not separately decided · **[proposed]** not agreed or not built yet
 **One copy:** this file. Change it here, and add a line to the change log at the end.
 
 ## 0. To start: fill these in
@@ -42,15 +42,17 @@ One person may hold several roles. No role is held by two people.
 
 Each module goes through these in order. It moves on when the people named have agreed.
 
-1. **Brief:** what it is for, in plain words.
+1. **Brief:** what it does and who it is for, in plain words.
 2. **User journeys:** what the user feels, and what happens when something fails.
-3. **Interface draft:** what it takes and gives. The owners on both sides agree.
+3. **Interface draft** (a contract in plain words, before any code): what it takes and gives. The owners on both sides agree.
 4. **Specification:** how it is built and joins the others, with good and bad examples.
 5. **Tasks:** rows on the board, two days or less each, with an owner, a date and a "done when" line.
 6. **Development:** on a branch, in the module's own folders, with stand-ins for what isn't ready.
 7. **Testing and deployment:** the journey works in the real product, not only in a test.
 
 If a later stage shows an earlier one is wrong, change the earlier document first. Spikes may start early, on branches that are never merged.
+
+**Specification before code.** **[agreed, being built]** A building task waits until its module's specification is agreed. Code written before that is flagged. People agree each stage; an agent never does. The reason: tasks can have dates and look on track while nobody has agreed what is being built.
 
 ## 4. Branches, pull requests and the evening merge [in use]
 
@@ -64,7 +66,7 @@ If a later stage shows an earlier one is wrong, change the earlier document firs
 ## 5. Questions and answers [decided]
 
 1. **Ask.** One issue per question, with one person to answer, a date, **our own suggestion**, the tasks it holds up and the decision it settles. Show the asker the list before anything is posted.
-2. **Answer.** A comment starting `Answer:`, under the person's own name. Only the person asked can answer, and the last answer counts. "Yes, as suggested" is enough.
+2. **Answer.** A comment under the person's own name. No special word is needed: any reply from the person asked is a possible answer. Somebody reads it and says whether it settles the question; if not, they ask a follow-up. Only the person asked can answer, and the last answer counts. "Yes, as suggested" is enough. **[agreed, being built]** The reason: a real answer can be missed because it lacks a keyword.
 3. **Write it down within a day.** One pull request updates the decision log (with the issue's number), the ADR, the board and the plan, and frees the waiting tasks.
 4. **Close** the issue only after that is merged.
 
@@ -98,6 +100,12 @@ Questions for the sponsor go to the lead, who posts the sponsor's words with the
 | Evening | The integrator merges, tests, tags the day and posts a short note |
 
 **The page flags:** late tasks · a board that disagrees with the branches · work started before what it depends on · stale branches · reviews waiting over 4 hours · questions without a person or date · late answers and what they hold up · answers not written down · decisions and ADRs that don't match.
+
+**What do I do next?** **[agreed, being built]**
+
+- **One queue for each person:** now, next, and waiting for. Nobody edits it. It is worked out from the board, the open questions, the review requests and each module's stage. Finishing one thing brings up the next one that is ready.
+- **One prompt for everyone.** Whoever starts work uses the same prompt. It finds that person's next item, and the instructions for that kind of work.
+- **Later:** running the agents on a computer that stays on, and a queue that updates almost at once. **[proposed]**
 
 ## 8. Agents [decided]
 
@@ -142,3 +150,4 @@ Questions for the sponsor go to the lead, who posts the sponsor's words with the
 | 3 | 23 Dec 2026 | How a rename is done; one module renamed with a standard term | Process owner decided the one rename; the rule for every module is still open |
 | 4 | 23 Dec 2026 | Written for any team: open points no longer describe one project | Process owner asked for an open reference |
 | 5 | 24 Dec 2026 | Correction: earlier versions said the nightly check already joins everyone's branches. It only tests the team branch; joining them is designed, not built | A fact corrected, not a decision |
+| 6 | 24 Dec 2026 | One queue for each person, one shared prompt, specification before code, and answers without a keyword | Process owner; being built, not in use yet |
