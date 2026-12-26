@@ -6,7 +6,17 @@ import {MemoryStore, type GateDecision, type Item, type Run, type RunEvent} from
 
 const isRunning = (pid: number) => {try {process.kill(pid, 0); return true;} catch (e) {return (e as {code?: string}).code === 'EPERM';}};
 
-export class FileStore extends MemoryStore {
+/** What the coordinator needs from the place where work is kept. FileStore below is one such place; a database can be another. */
+export interface Store extends MemoryStore {
+  /** Does the work with the state to itself, on what is saved now. */
+  alone<T>(work: () => Promise<T>): Promise<T>;
+  isStopped(): boolean;
+  whoStopped(): string;
+  stop(by: string): void | Promise<void>;
+  start(by: string): void | Promise<void>;
+}
+
+export class FileStore extends MemoryStore implements Store {
   readonly folder: string;
   private held = false;
   constructor(folder: string) {super(); this.folder = folder; mkdirSync(folder, {recursive: true}); this.load();}

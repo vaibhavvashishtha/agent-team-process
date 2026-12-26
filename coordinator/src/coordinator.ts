@@ -3,10 +3,10 @@ import {Orchestrator, type Item, type Run, type RunEvent, type StepContext, type
 import {join} from 'node:path';
 import {problems, realDate, type Build, type Task} from './checks.ts';
 import {draw, gather, plain, type Facts, type Summary} from './morning.ts';
-import {isCurrent, Records, type Decision, type WriteUp} from './records.ts';
+import {isCurrent, Records, type Decision, type RecordStore, type WriteUp} from './records.ts';
 import {AGENT_STEPS, LAST_STATES, makeRoute, type AgentName, type Services} from './route.ts';
 import {ruleFor, type Asked, type Need, type Team} from './team.ts';
-import type {FileStore} from './store.ts';
+import {FileStore, type Store} from './store.ts';
 
 export interface Job {
   step: string; key: string; label: string;
@@ -34,14 +34,15 @@ const today = (at: string | number) => new Date(at).toLocaleDateString('en-CA');
 const money = (usd: number) => '$' + usd.toFixed(2);
 
 export class Coordinator implements Services {
-  readonly store: FileStore;
+  readonly store: Store;
   readonly team: Team;
-  readonly records: Records;
+  readonly records: RecordStore;
   private readonly agents: Agents;
   private readonly orch: Orchestrator<Services>;
   private readonly route;
-  constructor(store: FileStore, team: Team, agents: Agents, records = new Records(join(store.folder, 'records'))) {
-    this.records = records;
+  constructor(store: Store, team: Team, agents: Agents, records?: RecordStore) {
+    if (!records && !(store instanceof FileStore)) throw Error('Say where decisions are written down');
+    this.records = records ?? new Records(join((store as FileStore).folder, 'records'));
     this.store = store; this.team = team; this.agents = agents;
     this.route = makeRoute(team.limits); this.orch = new Orchestrator<Services>(store, this.route, this);
   }
@@ -316,14 +317,14 @@ export class Coordinator implements Services {
     });
   }
 
-  stop(by: string) {
+  stop(by: string): void | Promise<void> {
     if (!this.team.people.includes(by)) throw Error(`${by} is not on the team`);
-    this.store.stop(by);
+    return this.store.stop(by);
   }
-  start(by: string) {
+  start(by: string): void | Promise<void> {
     const {agentsOwner, deputy} = this.team.roles;
     if (by !== agentsOwner && by !== deputy) throw Error(`Only ${agentsOwner} or ${deputy} may start the agents again`);
-    this.store.start(by);
+    return this.store.start(by);
   }
 
   /** Reminds people about decisions older than a day, once a day. Silence never moves anything. */

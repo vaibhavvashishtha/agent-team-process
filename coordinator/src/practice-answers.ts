@@ -10,6 +10,7 @@ import {askedFor, chooseAgents} from './claude.ts';
 import type {WriteUp} from './records.ts';
 import {standIns} from './standins.ts';
 import {FileStore} from './store.ts';
+import type {Records} from './records.ts';
 import {readTeam} from './team.ts';
 
 type Step = [who: string, choice: string, note?: string, refused?: 'refused'];
@@ -56,7 +57,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--json')) console.log(JSON.stringify({results, log: c.records.decisions()}));
   else {
     for (const r of results) console.log(`${r.wrong.length ? 'WRONG' : 'right'}  ${r.tests}\n       ${r.saved ? `${r.saved.id}: ${r.saved.decision} (${r.saved.by})` : 'nothing saved'}${real ? `\n       meant: ${r.meant}` : ''}${r.wrong.map((w) => '\n       ' + w).join('')}`);
-    console.log(`\n${results.filter((r) => !r.wrong.length).length} of ${results.length} right${real ? `, by the rules that code can check. Read each pair above: does it mean the same? Spent $${c.spent().today.toFixed(2)} with ${model}` : ''}. The documents: ${c.records.folder}`);
+    console.log(`\n${results.filter((r) => !r.wrong.length).length} of ${results.length} right${real ? `, by the rules that code can check. Read each pair above: does it mean the same? Spent $${c.spent().today.toFixed(2)} with ${model}` : ''}. The documents: ${(c.records as Records).folder}`);
   }
   if (results.some((r) => r.wrong.length)) process.exitCode = 1;
 }

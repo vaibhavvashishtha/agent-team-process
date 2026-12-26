@@ -16,6 +16,9 @@ const row = (cells: string[]) => `| ${cells.map(cell).join(' | ')} |`;
 const uncell = (v: string) => v.trim().replace(/\\([\\|<])/g, '$1');
 export const isCurrent = (d: Decision) => d.status === 'Current';
 
+/** What the coordinator needs from the place where decisions are written down. */
+export type RecordStore = Pick<Records, 'decisions' | 'pages' | 'save' | 'board'>;
+
 export class Records {
   readonly folder: string;
   constructor(folder: string) {this.folder = folder;}

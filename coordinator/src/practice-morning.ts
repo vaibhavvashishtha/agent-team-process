@@ -15,7 +15,7 @@ const tasks = () => ({tasks: [task('T1', 'The timer', 'reminders', 'Bo', 0), tas
 const broken = () => {throw Error('The agent broke down');};
 const model = askedFor(process.argv), made = standIns({tasks: [tasks], tests: [broken, broken]});
 const agents = model ? {...made, Reporter: (await chooseAgents({claude: ['Reporter'], model})).Reporter} : made;
-const {c} = await practise(agents, mkdtempSync(join(tmpdir(), 'practice-morning-')));
+const folder = mkdtempSync(join(tmpdir(), 'practice-morning-')), {c} = await practise(agents, folder);
 
 await c.addIdea('Remind people to drink water'); await c.work();
 await c.decide('idea-1', 'Sam', 'yes'); await c.work();
@@ -29,7 +29,7 @@ await c.addIdea('Count the glasses'); await c.work();
 // Seen from 26 hours later, so that some things are late.
 const before = c.spent().today;
 if (model) Object.assign(c.team.limits, {run: 1, day: before + 1});
-const {html, facts, missing} = await c.morning(Date.now() + 26 * 3_600_000), file = resolve(process.argv.slice(2).find((a) => a.endsWith('.html')) ?? join(c.store.folder, 'morning.html'));
+const {html, facts, missing} = await c.morning(Date.now() + 26 * 3_600_000), file = resolve(process.argv.slice(2).find((a) => a.endsWith('.html')) ?? join(folder, 'morning.html'));
 writeFileSync(file, html);
 console.log(`${facts.flags.length} things need attention:\n${facts.flags.map((f) => `  ${f.who}: ${f.what}`).join('\n')}\n${file}`);
 if (model) {

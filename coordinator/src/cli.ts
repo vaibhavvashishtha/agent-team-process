@@ -52,7 +52,7 @@ async function main() {
     case 'status': return status();
     case 'ask': return say(`Asked ${await c.ask({for: values.for ?? '', text: rest.join(' '), suggestion: values.suggest ?? '', due: values.due ?? '', holdsUp: values.holds}, by())}`);
     case 'page': {
-      const {html, facts, missing} = await c.morning(), file = join(c.store.folder, `morning-${facts.date}.html`);
+      const {html, facts, missing} = await c.morning(), file = join(store.folder, `morning-${facts.date}.html`);
       writeFileSync(file, html);
       return say(`${facts.flags.length} things need attention${missing ? `. No summary: ${missing}` : ''}\n${file}`);
     }
